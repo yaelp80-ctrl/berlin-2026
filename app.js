@@ -245,7 +245,7 @@ function itemHTML(it, opts = {}) {
     m && `<a class="btn" href="${m}" target="_blank" rel="noopener">📍 ניווט</a>`,
     it.ticket && `<button class="btn gold" data-tk="${it.ticket}">${it.flight ? "✈️ טיסה וכרטיס" : "🎟️ כרטיס"}</button>`,
     it.call && `<a class="btn" href="tel:${it.call}">📞 התקשרות</a>`,
-    it.whatsapp && `<a class="btn wa" href="https://wa.me/${it.whatsapp}" target="_blank" rel="noopener">💬 Sylvain</a>`,
+    it.whatsapp && `<a class="btn wa" href="https://wa.me/${it.whatsapp}" target="_blank" rel="noopener">💬 ${it.waName || "Sylvain"}</a>`,
     `<button class="btn" data-move="${it.id}">⇄ ${opts.worth ? "להעביר ליום" : "יום אחר"}</button>`
   ].filter(Boolean).join("");
   const time = it.time ? `<span class="time ${it.hard ? "hard" : ""}">${esc(it.time)}</span>` :

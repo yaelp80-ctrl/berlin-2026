@@ -137,7 +137,7 @@ async function wallet() {
       <div><div class="ttl">${esc(t.title)}</div><div class="muted" style="font-size:13px">${esc(t.note || "")}</div>
       <div class="acts">${keys.has(k) ? `<button class="btn gold" data-open="${k}">פתיחה</button><button class="btn" data-up="${k}">החלפה</button><button class="btn" data-rm="${k}">מחיקה</button>`
         : `<button class="btn gold" data-up="${k}">⬆️ להעלות קובץ</button>`}
-      ${t.whatsapp ? `<a class="btn wa" href="https://wa.me/${t.whatsapp}" target="_blank" rel="noopener">💬 Sylvain</a>` : ""}</div></div></div>`).join("")}`);
+      ${t.whatsapp ? `<a class="btn wa" href="https://wa.me/${t.whatsapp}" target="_blank" rel="noopener">💬 ${t.waName || "Sylvain"}</a>` : ""}</div></div></div>`).join("")}`);
 }
 
 /* ---------- לחיצה על כפתור כרטיס ---------- */
