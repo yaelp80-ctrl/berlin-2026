@@ -31,7 +31,7 @@ window.TRIP = {
         { id: "d1-super", title: "סופר – אוכל לכמה ימים", icon: "🛒",
           notes: ["פירות, ירקות, יוגורטים, גרנולה, חלב וקורנפלקס"], maps: "Supermarkt near Augsburger Str. 41 Berlin" },
         { id: "d1-alex", title: "שוק חג המולד באלכסנדרפלאץ + החלקה על הקרח", icon: "⛸️", slot: "אחה\"צ",
-          notes: ["25 דק' מהמלון"], maps: "Weihnachtsmarkt Alexanderplatz Berlin" },
+          notes: ["25 דק' מהמלון", "🎅 סנטה עף במזחלת בשמיים כל יום ב-16:30, 18:30 ו-20:30 – מעל השוק הצמוד של העירייה האדומה (5 דק' הליכה)"], maps: "Weihnachtsmarkt Alexanderplatz Berlin" },
         { id: "d1-gate", title: "שער ברנדנבורג", icon: "🏛️", notes: ["🔗 לשלב ביום אחד (הכל על קו U5): שער ברנדנבורג → קפה החתולים → מוזיאון האשליות → Ice Bar (פתוח מ-15:00) → מוזיאון משחקי המחשב (פתוח עד 20:00)", "אפשר לעבור בדרך – 10 דק' ברכבת"], maps: "Brandenburger Tor Berlin" }
       ]
     },

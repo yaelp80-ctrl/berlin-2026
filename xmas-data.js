@@ -23,6 +23,7 @@ window.XMAS = {
       travel: "כ-25 דק' מהמלון", plan: 0,
       about: "פירמידת חג המולד הגדולה באירופה, משטח החלקה, גלגל ענק וקרוסלות עתיקות, ממש מתחת למגדל הטלוויזיה.",
       review: "מרכזי, תוסס ומלא חיים. צמוד לשוק של העירייה האדומה, אז קל לעשות את שניהם ביחד.",
+      tip: "🎅 סנטה עף במזחלת בשמיים כל יום ב-16:30, 18:30 ו-20:30 – בשוק הצמוד של העירייה האדומה (כ-5 דק' הליכה).",
       maps: "Weihnachtsmarkt Alexanderplatz Berlin", url: "https://www.visitberlin.de/de/weihnachtsmarkt-alexanderplatz-berlin" },
 
     { id: "m-potsdamerplatz", name: "עולם החורף בפוטסדאמר פלאץ", sub: "Winterwelt Potsdamer Platz",

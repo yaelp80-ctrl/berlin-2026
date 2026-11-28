@@ -29,6 +29,7 @@ function card(m, rank) {
     <div class="mkbody">
       ${m.warn ? `<div class="banner">⚠️ ${esc(m.warn)}</div>` : ""}
       <p>${esc(m.about)}</p>
+      ${m.tip ? `<div class="banner">${esc(m.tip)}</div>` : ""}
       <dl class="kv"><dt>📅 תאריכים</dt><dd>${esc(m.dates)}</dd><dt>🕓 שעות</dt><dd>${esc(m.hours)}</dd>
         <dt>🎟️ כניסה</dt><dd>${esc(m.fee)}</dd>${m.travel ? `<dt>🚇 נסיעה</dt><dd>${esc(m.travel)}</dd>` : ""}</dl>
       <div class="review">💬 ${esc(m.review)}</div>
