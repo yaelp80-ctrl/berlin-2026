@@ -16,9 +16,9 @@ window.TRIP = {
   },
   flights: {
     out: { code: "6H255", airline: "ישראייר", date: "2026-12-02", dep: "12:05", arr: "15:30",
-           from: "נתב\"ג · טרמינל 3", to: "ברלין BER", ticket: "flightOut", dir: "D", bags: "מזוודה 23 ק\"ג + תיק גב לכל אחד", seats: "עוד לא שובצו" },
+           from: "נתב\"ג · טרמינל 3", to: "ברלין BER", ticket: "flightOut", dir: "D", bags: "מזוודה 23 ק\"ג + תיק אישי מתחת למושב (40×30×20) לכל אחד · אין טרולי", seats: "עוד לא שובצו" },
     back: { code: "BZ271", airline: "Blue Bird", date: "2026-12-09", dep: "14:50", arr: "20:10",
-            from: "ברלין BER · טרמינל 1", to: "נתב\"ג", ticket: "flightBack", dir: "A", bags: "מזוודה 20 ק\"ג לכל אחד", seats: "יעל 11A (חלון) · נועם 11B" }
+            from: "ברלין BER · טרמינל 1", to: "נתב\"ג", ticket: "flightBack", dir: "A", bags: "מזוודה 20 ק\"ג + תיק אישי מתחת למושב (40×30×20) לכל אחד · אין טרולי", seats: "יעל 11A (חלון) · נועם 11B" }
   },
   days: [
     {
