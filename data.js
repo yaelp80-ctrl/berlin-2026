@@ -148,6 +148,7 @@ window.TRIP = {
   ],
   // "מקומות ששווה לראות" – מתחילים כאן
   extras: [
+    { id: "x-gemalde", title: "Gemäldegalerie – ציורי המאסטרים", icon: "🖼️", notes: ["אולם רמברנדט (16 ציורים), ורמיר, קאראווג'ו, דירר, ברויגל", "נועם נכנס חינם (עד גיל 18)", "סגור בשני"], maps: "Gemäldegalerie Matthäikirchplatz Berlin", book: "https://www.smb.museum/museen-einrichtungen/gemaeldegalerie/", bookLabel: "🎟️ אתר וכרטיסים" },
     { id: "d2-zoo", title: "גן החיות של ברלין", icon: "🐧", notes: ["7 דק' הליכה מהמלון", "בחורף פתוח 9:00–16:30"], maps: "Zoologischer Garten Berlin", book: "https://www.zoo-berlin.de", bookLabel: "🎟️ לקנות כרטיס" },
     { id: "x-spy", title: "מוזיאון הריגול", icon: "🕵️", notes: ["10 דק' הליכה מאנדרטת השואה"], maps: "Deutsches Spionagemuseum Berlin" },
     { id: "x-kadewe", title: "KaDeWe", icon: "🛍️", notes: ["12 דק' הליכה מהמלון"], maps: "KaDeWe Berlin" },
