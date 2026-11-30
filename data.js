@@ -20,7 +20,8 @@ window.TRIP = {
            checkin: "אונליין באתר ישראייר, נפתח 24 שעות לפני (1.12 ב-12:05): איזור אישי ← ניהול ההזמנה שלי ← מספר הזמנת סוכן (Agent PNR) + שם משפחה EPSHTAIN. בסוף מקבלים כרטיס עלייה למטוס" },
     back: { code: "BZ271", airline: "Blue Bird", date: "2026-12-09", dep: "14:50", arr: "20:10",
             from: "ברלין BER · טרמינל 1", to: "נתב\"ג", ticket: "flightBack", dir: "A", bags: "מזוודה 20 ק\"ג + תיק אישי מתחת למושב (40×30×20) לכל אחד · אין טרולי", seats: "יעל 11A (חלון) · נועם 11B",
-            checkin: "אין צ'ק־אין אונליין – בדלפק Blue Bird בשדה עם הדרכונים, להגיע 3 שעות לפני ההמראה (עד 11:50)" }
+            checkin: "אין צ'ק־אין אונליין – בדלפק Blue Bird בשדה עם הדרכונים, להגיע 3 שעות לפני ההמראה (עד 11:50)",
+            emergency: { tel: "0553321695", label: "Max Travel – קו חירום", hours: "רק ביום הטיסה, בין 1:00 ל-6:00 בבוקר (שעון ישראל)" } }
   },
   days: [
     {
@@ -138,7 +139,7 @@ window.TRIP = {
           notes: ["שתי רכבות – שעה", "דרך Hauptbahnhof או Ostkreuz"] },
         { id: "d8-airport", title: "מגיעים לשדה", time: "11:50", hard: true, icon: "🛫", maps: "BER Airport Terminal 1" },
         { id: "d8-flight", title: "טיסה חזור BZ271", time: "14:50", hard: true, icon: "✈️",
-          notes: ["טרמינל 1", "נחיתה בנתב\"ג 20:10"], flight: "back", ticket: "flightBack" }
+          notes: ["טרמינל 1", "נחיתה בנתב\"ג 20:10", "🆘 קו חירום של Max Travel: ⁦055-3321695⁩ – רק ביום הטיסה בין 1:00 ל-6:00 בבוקר (שעון ישראל)"], call: "+972553321695", flight: "back", ticket: "flightBack" }
       ]
     }
   ],
