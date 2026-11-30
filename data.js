@@ -29,7 +29,7 @@ window.TRIP = {
       transportNote: "Berlin WelcomeCard ABC ל-6 ימים – קונים היום",
       items: [
         { id: "d1-flight", title: "טיסה הלוך 6H255", time: "12:05", hard: true, icon: "✈️",
-          notes: ["ישראייר, טרמינל 3 – לבדוק לפני", "נחיתה 15:30"], flight: "out", ticket: "flightOut" },
+          notes: ["ישראייר, טרמינל 3", "נחיתה 15:30", "♿ תעודת הנכה של נועם (פטור מתור) – להציג במסלול המהיר, בבידוק ובדלפק", "🧳 אחרי צ'ק־אין באתר: תג למזוודה בקיוסק של ישראייר ומסירה בדלפק המהיר (G West)"], flight: "out", ticket: "flightOut" },
         { id: "d1-hotel", title: "צ'ק-אין במלון Dorint", icon: "🏨", maps: "Dorint Kurfürstendamm Berlin Augsburger Str. 41" },
         { id: "d1-super", title: "סופר – אוכל לכמה ימים", icon: "🛒",
           notes: ["פירות, ירקות, יוגורטים, גרנולה, חלב וקורנפלקס"], maps: "Supermarkt near Augsburger Str. 41 Berlin" },
