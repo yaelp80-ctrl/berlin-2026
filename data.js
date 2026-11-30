@@ -60,6 +60,9 @@ window.TRIP = {
       date: "2026-12-04", name: "יום שישי", title: "גרפיטי, אורות וגאווה", art: "spray", transport: "AB",
       items: [
         { id: "d3-esg", title: "East Side Gallery", icon: "🎨", slot: "בוקר", maps: "East Side Gallery Berlin" },
+        { id: "x-yamamoto", title: "תערוכת אנימה: Nizo Yamamoto", time: "14:00", icon: "🖌️",
+          notes: ["ציורי רקע מקוריים מ'הטירה בשמיים', 'קבר הגחליליות' ו'הנסיכה מונונוקי'", "נפתח רק ב-14:00", "כ-25 דק' מ-East Side Gallery · משם ל-Dark Matter כ-35 דק'", "📵 אסור לצלם בתוך התערוכה", "כרטיס בכניסה – 6 €"],
+          maps: "Museum für Architekturzeichnung Tchoban Foundation Christinenstraße 18a Berlin", book: "http://www.tchoban-foundation.de/", bookLabel: "🌐 אתר המוזיאון" },
         { id: "d3-dark", title: "מוזיאון Dark Matter", icon: "🌌",
           notes: ["21 דק' נסיעה", "פתוח 12:00–23:00 (סגור בשני ושלישי)", "⛸️ החלקה על הקרח ב-Winterlights – יער של 600 עצי אשוח תלויים הפוך", "לקנות כרטיס משולב: התערוכה + Winterlights + החלקה", "יש השכרת מחליקיים"],
           maps: "Dark Matter Köpenicker Chaussee 46 Berlin", book: "https://www.darkmatter.berlin", bookLabel: "🎟️ לקנות כרטיס" },
