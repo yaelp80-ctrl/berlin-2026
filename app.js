@@ -208,6 +208,15 @@ function takeHotelLink() {
   history.replaceState(null, "", location.pathname + location.search);
 }
 takeHotelLink(); addEventListener("hashchange", takeHotelLink);
+/* מספרי הזמנת הטיסות – נשמרים רק בטלפון, נקלטים מקישור חד-פעמי #fl=... */
+function takeFlightLink() {
+  const m = location.hash.match(/^#fl=(.+)$/); if (!m) return;
+  try { const v = JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g, "+").replace(/_/g, "/")))));
+    Object.entries(v).forEach(([k, val]) => localStorage.setItem("berlin.booking." + k, val));
+    setTimeout(() => toast("🔐 מספרי ההזמנה של הטיסות נשמרו בטלפון"), 1200); } catch (e) {}
+  history.replaceState(null, "", location.pathname + location.search);
+}
+takeFlightLink(); addEventListener("hashchange", takeFlightLink);
 function hotelSheet(it) {
   const h = T.hotel, bk = LS.get("berlin.hotelBooking", null), m = mapsLink(it);
   const row = (label, val) => `<dt>${label}</dt><dd><b style="font-size:20px;letter-spacing:1px;direction:ltr;unicode-bidi:isolate">${esc(val)}</b>
