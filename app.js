@@ -80,15 +80,19 @@ const CLOSED = { "x-gemalde": [1], "d2-anime": [0], "d3-dark": [1, 2], "d3-macla
   "x-kadewe": [0], "d6-neotokyo": [0], "x-boardroom": [1], "x-elbenwald": [0], "x-urbannation": [1], "x-lego": [0], "x-kpop": [0], "x-technik": [1],
   "m-raw": [0], "m-gluehwald": [1, 2] };
 const ONLY = { "m-winterquartier": ["2026-12-05", "2026-12-06"], "m-rixdorf": ["2026-12-04", "2026-12-06"], "m-babelsberg": ["2026-12-04", "2026-12-06"] };
+/* 6.12 – יום ראשון פתוח לקניות בברלין (רוב החנויות 13:00–18:00) */
+const SHOP_SUNDAY = "2026-12-06", SHOPS = ["d2-anime", "x-kadewe", "x-lego", "d6-modulor", "d6-neotokyo", "x-elbenwald", "x-kpop", "d3-books"];
 const WD = ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת"];
 function closedOn(id, di) {
   const date = T.days[di].date, o = ONLY[id];
   if (o && (date < o[0] || date > o[1])) return true;
+  if (date === SHOP_SUNDAY && SHOPS.includes(id)) return false;
   return (CLOSED[id] || []).includes(new Date(date + "T12:00").getDay());
 }
 function closedNote(id) {
   const o = ONLY[id], c = CLOSED[id];
   if (o) return `פתוח רק ${fmtDate(o[0])}–${fmtDate(o[1])}`;
+  if (c && SHOPS.includes(id)) return "סגור בראשון – חוץ מ-6.12 (ראשון פתוח לקניות, בערך 13:00–18:00)";
   if (c) return c.length >= 4 ? "פתוח רק " + WD.map((n, i) => c.includes(i) ? null : n).filter(Boolean).join(" ו") : "סגור ב" + c.map(i => WD[i]).join(" וב");
   return "";
 }
