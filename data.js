@@ -19,6 +19,7 @@ window.TRIP = {
     out: { code: "6H255", airline: "ישראייר", date: "2026-12-02", dep: "12:05", arr: "15:30",
            from: "נתב\"ג · טרמינל 3", to: "ברלין BER", ticket: "flightOut", ticket2: "flightOutNoam", dir: "D", bags: "מזוודה 23 ק\"ג + תיק אישי מתחת למושב (40×30×20, עד 3 ק\"ג) לכל אחד · אין טרולי", seats: "יעל 9B · נועם 9A (חלון, צד שמאל – צד השמש)",
            boarding: "11:15",
+           counters: "201–208",
            checkin: "✅ בוצע ב-1.12 – כרטיסי העלייה למטוס שמורים כאן למטה. בשדה: תג למזוודה בקיוסק של ישראייר ומסירה בדלפק המהיר" },
     back: { code: "BZ271", airline: "Blue Bird", date: "2026-12-09", dep: "14:50", arr: "20:10",
             from: "ברלין BER · טרמינל 1", to: "נתב\"ג", ticket: "flightBack", dir: "A", bags: "מזוודה 20 ק\"ג + תיק אישי מתחת למושב (40×30×20) לכל אחד · אין טרולי", seats: "יעל 11A (חלון) · נועם 11B",
@@ -31,7 +32,7 @@ window.TRIP = {
       transportNote: "Berlin WelcomeCard ABC ל-6 ימים – קונים היום",
       items: [
         { id: "d1-flight", title: "טיסה הלוך 6H255", time: "12:05", hard: true, icon: "✈️",
-          notes: ["ישראייר, טרמינל 3", "🚪 עלייה למטוס 11:15", "נחיתה 15:30", "♿ תעודת הנכה של נועם (פטור מתור) – להציג במסלול המהיר, בבידוק ובדלפק", "🧳 אחרי צ'ק־אין באתר: תג למזוודה בקיוסק של ישראייר ומסירה בדלפק המהיר (G West)"], flight: "out", ticket: "flightOut" },
+          notes: ["ישראייר, טרמינל 3", "🛄 דלפקים 201–208", "🚪 עלייה למטוס 11:15", "נחיתה 15:30", "♿ תעודת הנכה של נועם (פטור מתור) – להציג במסלול המהיר, בבידוק ובדלפק", "🧳 אחרי צ'ק־אין באתר: תג למזוודה בקיוסק של ישראייר ומסירה בדלפק המהיר (G West)"], flight: "out", ticket: "flightOut" },
         { id: "d1-hotel", title: "צ'ק-אין במלון Dorint", icon: "🏨", maps: "Dorint Kurfürstendamm Berlin Augsburger Str. 41" },
         { id: "d1-super", title: "סופר – אוכל לכמה ימים", icon: "🛒",
           notes: ["פירות, ירקות, יוגורטים, גרנולה, חלב וקורנפלקס"], maps: "Supermarkt near Augsburger Str. 41 Berlin" },
