@@ -45,7 +45,7 @@ async function sync() {
     const sent = { ...pending }, changes = {};
     Object.keys(sent).forEach(id => {
       if (id.startsWith("doc:")) { const d = shared.docs[id.slice(4)]; if (d) changes[id] = { v: d.v, t: d.t }; return; }
-      const st = shared.items[id]; if (st) changes["item:" + id] = { v: { s: st.s ?? null, day: st.day ?? null }, t: st.t }; });
+      const st = shared.items[id]; if (st) { const v = { s: st.s ?? null }; if (st.day !== undefined) v.day = st.day; changes["item:" + id] = { v, t: st.t }; } });
     const r = Object.keys(changes).length && !window.DEMO
       ? await fetch(window.SYNC_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ by: user, changes }) })
       : await fetch(window.SYNC_URL + "?action=state");
