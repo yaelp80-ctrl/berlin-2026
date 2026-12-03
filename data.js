@@ -34,8 +34,6 @@ window.TRIP = {
         { id: "d1-flight", title: "טיסה הלוך 6H255", time: "12:05", hard: true, icon: "✈️",
           notes: ["ישראייר, טרמינל 3", "🛄 דלפקים 201–208", "🚪 עלייה למטוס 11:15", "נחיתה 15:30", "♿ תעודת הנכה של נועם (פטור מתור) – להציג במסלול המהיר, בבידוק ובדלפק", "🧳 אחרי צ'ק־אין באתר: תג למזוודה בקיוסק של ישראייר ומסירה בדלפק המהיר (G West)"], flight: "out", ticket: "flightOut" },
         { id: "d1-hotel", title: "צ'ק-אין במלון Dorint", icon: "🏨", maps: "Dorint Kurfürstendamm Berlin Augsburger Str. 41" },
-        { id: "d1-super", title: "סופר – אוכל לכמה ימים", icon: "🛒",
-          notes: ["פירות, ירקות, יוגורטים, גרנולה, חלב וקורנפלקס"], maps: "Supermarkt near Augsburger Str. 41 Berlin" },
         { id: "d1-alex", title: "שוק חג המולד באלכסנדרפלאץ + החלקה על הקרח", icon: "⛸️", slot: "אחה\"צ",
           notes: ["25 דק' מהמלון", "🎅 סנטה עף במזחלת בשמיים כל יום ב-16:30, 18:30 ו-20:30 – מעל השוק הצמוד של העירייה האדומה (5 דק' הליכה)"], maps: "Weihnachtsmarkt Alexanderplatz Berlin" }
       ]
@@ -44,6 +42,8 @@ window.TRIP = {
       date: "2026-12-03", name: "יום חמישי", title: "חיות ואורות", art: "penguin", transport: "AB",
       tips: ["מומלץ לבוקר שמשי"],
       items: [
+        { id: "d1-super", title: "סופר – אוכל לכמה ימים", icon: "🛒", slot: "בוקר",
+          notes: ["ראשון בבוקר, לפני האקווריום", "פירות, ירקות, יוגורטים, גרנולה, חלב וקורנפלקס"], maps: "Supermarkt near Augsburger Str. 41 Berlin" },
         { id: "d2-aquarium", title: "האקווריום של ברלין", time: "9:00", icon: "🦈",
           notes: ["7 דק' הליכה מהמלון", "פתוח 9:00–18:00 (כניסה אחרונה 17:00)", "🐍 קומת הזוחלים – נחשים, תנינים וצבים", "כרטיס לאקווריום בלבד – כדאי לקנות באינטרנט"],
           maps: "Aquarium Berlin Budapester Straße 32", book: "https://www.aquarium-berlin.de", bookLabel: "🎟️ לקנות כרטיס" },
@@ -69,8 +69,8 @@ window.TRIP = {
         { id: "d3-dark", title: "מוזיאון Dark Matter", icon: "🌌",
           notes: ["21 דק' נסיעה", "פתוח 12:00–23:00 (סגור בשני ושלישי)", "⛸️ החלקה על הקרח ב-Winterlights – יער של 600 עצי אשוח תלויים הפוך", "לקנות כרטיס משולב: התערוכה + Winterlights + החלקה", "יש השכרת מחליקיים"],
           maps: "Dark Matter Köpenicker Chaussee 46 Berlin", book: "https://www.darkmatter.berlin", bookLabel: "🎟️ לקנות כרטיס" },
-        { id: "d3-maclarens", title: "MacLaren's Pub – הפאב של HIMYM", icon: "🍻", slot: "אחה\"צ",
-          notes: ["להזמין מקום!", "פתוח מ-18:00, סגור בשני", "כ-20 דק' נסיעה מ-Dark Matter (ליד Ostkreuz)"], maps: "MacLaren's Pub Boxhagener Straße 16 Berlin",
+        { id: "d3-maclarens", title: "MacLaren's Pub – הפאב של HIMYM", time: "18:00", hard: true, icon: "🍻",
+          notes: ["✅ שולחן שמור ל-2 אנשים, 18:00–21:00 (ההזמנה מחייבת – אישור יגיע במייל/SMS)", "פתוח מ-18:00, סגור בשני", "כ-20 דק' נסיעה מ-Dark Matter (ליד Ostkreuz)"], maps: "MacLaren's Pub Boxhagener Straße 16 Berlin",
           book: "https://www.maclarens.de" },
         { id: "d3-pride", title: "שוק חג המולד הלהט\"בי Regenbogen", icon: "🏳️‍🌈",
           notes: ["כ-35 דק' נסיעה מהפאב", "בנולנדורפפלאץ, מתחת לרכבת העילית (Christmas Avenue)"], maps: "Christmas Avenue Nollendorfplatz Berlin" },
