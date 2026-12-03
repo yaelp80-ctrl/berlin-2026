@@ -434,7 +434,7 @@ $("#v-trip").addEventListener("click", e => {
   if (false) {}
   else if (ds.done) {
     const cur = shared.items[ds.done]?.s === "done", inWorth = placeOf(byId[ds.done]) === null;
-    setItem(ds.done, inWorth ? { s: cur ? null : "done", day: null } : { s: cur ? null : "done" }); if (!cur) sparkle(t); setTimeout(renderTrip, cur ? 0 : 250);
+    const ti = todayIdx(); setItem(ds.done, inWorth ? { s: cur ? null : "done", day: !cur && ti >= 0 && ti < T.days.length ? ti : null } : { s: cur ? null : "done" }); if (!cur) sparkle(t); setTimeout(renderTrip, cur ? 0 : 250);
   } else if (ds.skip && byId[ds.skip].xmas) {
     const id = ds.skip, prev = { ...(shared.items[id] || {}) };
     setItem(id, { day: null }); renderTrip(); window.XMASVIEW && window.XMASVIEW.render();
