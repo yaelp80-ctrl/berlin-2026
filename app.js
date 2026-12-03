@@ -100,7 +100,17 @@ function closedNote(id) {
 function placeOf(it) {
   const st = shared.items[it.id] || {};
   if (st.s === "skip") return null;
-  return st.day !== undefined ? st.day : it.home;
+  const day = st.day !== undefined ? st.day : it.home;
+  /* מה שלא עשינו ביום שכבר עבר – עובר אוטומטית ל"שווה לראות" (חוץ מדברים עם שעה קבועה) */
+  if (day != null && st.s !== "done" && !it.hard && day < todayIdx()) return null;
+  return day;
+}
+function todayIdx() {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date()).map(x => [x.type, x.value]));
+  const today = `${p.year}-${p.month}-${p.day}`;
+  if (today < T.days[0].date) return -1;
+  const i = T.days.findIndex(d => d.date === today);
+  return i < 0 ? T.days.length : i;
 }
 const itemsForDay = di => allItems.filter(it => placeOf(it) === di)
   .sort((a, b) => (a.home === di ? 0 : 1) - (b.home === di ? 0 : 1));
@@ -312,8 +322,6 @@ function renderTrip() {
         <span class="tag">🌇 ${sun.set}</span></div></div>${ART[d.art] || ""}</div>
       ${d.transportNote ? `<div class="muted" style="margin-top:8px">🎫 ${esc(d.transportNote)}</div>` : ""}
       ${(d.tips || []).map(t => `<div class="tip">💡 ${esc(t)}</div>`).join("")}
-      <div class="prog"><i style="width:${items.length ? done / items.length * 100 : 0}%"></i></div>
-      <div class="muted" style="margin-top:4px">${done} מתוך ${items.length} ✓</div>
       <div style="margin-top:6px">${items.map(it => itemHTML(it, { day: selDay })).join("") || `<div class="empty">אין כלום ביום הזה – יום חופשי! 🎉</div>`}</div>
     </div>
     <h3>⭐ מקומות ששווה לראות</h3>
