@@ -60,7 +60,7 @@ window.TRIP = {
       ]
     },
     {
-      date: "2026-12-04", name: "יום שישי", title: "גרפיטי, אורות וגאווה", art: "spray", transport: "AB",
+      date: "2026-12-04", name: "יום שישי", title: "אנימה, אורות ו-MacLaren's", art: "spray", transport: "AB",
       items: [
         { id: "d3-esg", title: "East Side Gallery", icon: "🎨", slot: "בוקר", maps: "East Side Gallery Berlin" },
         { id: "x-yamamoto", title: "תערוכת אנימה: Nizo Yamamoto", time: "14:00", icon: "🖌️",
