@@ -269,6 +269,7 @@ function itemHTML(it, opts = {}) {
     it.ticket && `<button class="btn gold" data-tk="${it.ticket}">${it.flight ? "✈️ טיסה וכרטיס" : "🎟️ כרטיס"}</button>`,
     it.call && `<a class="btn" href="tel:${it.call}">📞 התקשרות</a>`,
     it.whatsapp && `<a class="btn wa" href="https://wa.me/${it.whatsapp}" target="_blank" rel="noopener">💬 ${it.waName || "Sylvain"}</a>`,
+    opts.worth && `<button class="btn" data-done="${it.id}">✓ היינו כאן</button>`,
     `<button class="btn" data-move="${it.id}">⇄ ${opts.worth ? "להעביר ליום" : "יום אחר"}</button>`
   ].filter(Boolean).join("");
   const time = it.time ? `<span class="time ${it.hard ? "hard" : ""}">${esc(it.time)}</span>` :
@@ -482,7 +483,7 @@ function renderAll() {
 
 const getDoc = k => shared.docs[k]?.v;
 const setDoc = (k, v) => { if (isGuest()) return; shared.docs[k] = { v, t: Date.now() }; saveShared(); pending["doc:" + k] = shared.docs[k].t; LS.set("berlin.pending", pending); syncSoon(); };
-window.APP = { schedule: id => { if (isGuest()) return guestToast(); const b = document.createElement("button"); b.dataset.move = id; document.querySelector("#v-trip").appendChild(b); b.click(); b.remove(); },
+window.APP = { refresh: () => renderTrip(), todayIdx: () => todayIdx(), days: () => T.days.length, schedule: id => { if (isGuest()) return guestToast(); const b = document.createElement("button"); b.dataset.move = id; document.querySelector("#v-trip").appendChild(b); b.click(); b.remove(); },
   sheet, closeSheet, toast: m => toast(m), getItem: id => shared.items[id], setItem, getDoc, setDoc, isGuest, guestToast };
 /* ---------- מסך פתיחה עם דגל ברלין ---------- */
 (function splash() {

@@ -57,7 +57,7 @@ document.addEventListener("click", e => {
   const f = e.target.closest("[data-f]"), b = e.target.closest("[data-been]"), mk = e.target.closest("[data-mk]");
   if (f) { filter = f.dataset.f; render(); return; }
   if (b) { const id = b.dataset.been, cur = window.APP.getItem(id)?.s === "done";
-    window.APP.setItem(id, { s: cur ? null : "done" }); render(); return; }
+    const ti = window.APP.todayIdx ? window.APP.todayIdx() : -1; window.APP.setItem(id, !cur && ti >= 0 && ti < window.APP.days() ? { s: "done", day: ti } : { s: cur ? null : "done" }); render(); window.APP.refresh && window.APP.refresh(); return; }
   const sc = e.target.closest("[data-sched]"); if (sc) { window.APP.schedule(sc.dataset.sched); return; }
   if (e.target.closest("a")) return;
   if (mk) { open = open === mk.dataset.mk ? null : mk.dataset.mk; render(); }
