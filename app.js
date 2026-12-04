@@ -99,6 +99,7 @@ function closedNote(id) {
 
 function placeOf(it) {
   const st = shared.items[it.id] || {};
+  if (st.s === "gone") return -99; /* נמחק מ"שווה לראות" */
   if (st.s === "skip") return null;
   const day = st.day !== undefined ? st.day : it.home;
   /* מה שלא עשינו ביום שכבר עבר – עובר אוטומטית ל"שווה לראות" (חוץ מדברים עם שעה קבועה) */
@@ -284,7 +285,7 @@ function itemHTML(it, opts = {}) {
       ${PL[it.id]?.bwc ? `<div class="bwc">🎫 WelcomeCard: ${esc(PL[it.id].bwc)}</div>` : ""}
       ${notesOf(it).length ? `<ul class="notes">${notesOf(it).map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}
       <div class="acts">${acts}</div></div>
-    <div class="side">${opts.worth ? "" : `<button class="x" data-skip="${it.id}" aria-label="לא נספיק">✕</button>`}</div>
+    <div class="side">${opts.worth ? `<button class="x" data-del="${it.id}" aria-label="למחוק מהרשימה">✕</button>` : `<button class="x" data-skip="${it.id}" aria-label="לא נספיק">✕</button>`}</div>
   </div>`;
 }
 const fmtDate = s => { const [, m, d] = s.split("-"); return `${+d}.${+m}`; };
@@ -431,7 +432,7 @@ $("#v-trip").addEventListener("click", e => {
   const t = e.target.closest("button"); if (!t) return;
   const ds = t.dataset;
   if (ds.day) { selDay = +ds.day; renderTrip(); return; }
-  if (isGuest() && (ds.done || ds.skip || ds.move)) return guestToast();
+  if (isGuest() && (ds.done || ds.skip || ds.move || ds.del)) return guestToast();
   if (false) {}
   else if (ds.done) {
     const cur = shared.items[ds.done]?.s === "done", inWorth = placeOf(byId[ds.done]) === null;
@@ -440,6 +441,11 @@ $("#v-trip").addEventListener("click", e => {
     const id = ds.skip, prev = { ...(shared.items[id] || {}) };
     setItem(id, { day: null }); renderTrip(); window.XMASVIEW && window.XMASVIEW.render();
     toast(`"${byId[id].title}" הוסר מהיום`, () => { shared.items[id] = prev; saveShared(); renderTrip(); window.XMASVIEW && window.XMASVIEW.render(); });
+  } else if (ds.del) {
+    const id = ds.del, prev = { ...(shared.items[id] || {}) };
+    t.closest(".item").classList.add("leaving");
+    setTimeout(() => { setItem(id, { s: "gone", day: null }); renderTrip(); }, 300);
+    toast(`"${byId[id].title}" נמחק מהרשימה`, () => { shared.items[id] = prev; saveShared(); renderTrip(); });
   } else if (ds.skip) {
     const id = ds.skip, prev = { ...(shared.items[id] || {}) };
     t.closest(".item").classList.add("leaving");
