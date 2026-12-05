@@ -86,20 +86,15 @@ window.TRIP = {
       ]
     },
     {
-      date: "2026-12-05", name: "שבת", title: "יום בפוטסדאם", art: "palace", transport: "ABC",
-      transportNote: "S-Bahn ישירה בקו S7 – כ-35 עד 40 דק'",
+      date: "2026-12-05", name: "שבת", title: "רכבת חג המולד וזיכרון", art: "palace", transport: "AB",
       tips: ["⚠️ חנוכה: אירוע גדול בשער ברנדנבורג ב-20:00 (ושיירת רכבים מהאולימפיאשטדיון מ-19:00) – לא להתקרב לאזור השער ו-Unter den Linden בערב", "מומלץ ליום שמש"],
       items: [
-        { id: "d4-bio", title: "Biosphäre Potsdam", icon: "🦋", notes: ["שעה נסיעה מהמלון"], maps: "Biosphäre Potsdam" },
-        { id: "d4-dutch", title: "הרובע ההולנדי והמדרחוב", icon: "🧱", slot: "13:00–15:30",
-          notes: ["רבע שעה מהביוספרה", "חלונות ראווה של בוטיקים וגלריות"], maps: "Holländisches Viertel Potsdam" },
-        { id: "d4-sanssouci", title: "ארמון סנסוסי והגנים", icon: "🏰",
-          notes: ["20 דק' הליכה מהרובע", "לראות באור יום"], maps: "Schloss Sanssouci Potsdam" },
-        { id: "d4-blue", title: "שוק \"הזוהר הכחול\" – היום Potsdamer Weihnachtszauber", icon: "💙", slot: "מ-16:00",
-          notes: ["במדרחוב Brandenburger Straße", "יש משטח החלקה וגלגל ענק!", "פתוח בשבת עד 22:00"], maps: "Potsdamer Weihnachtszauber Brandenburger Straße Potsdam" },
-        { id: "d4-dutchmarket", title: "שוק חג המולד ברובע ההולנדי", icon: "🎄",
-          notes: ["⚠️ שוק סינטרקלאס מתקיים השנה רק ב-12–13.12, אחרי הטיול"], maps: "Holländisches Viertel Potsdam" },
-        { id: "d4-back", title: "חזרה למלון בברלין", icon: "🚆", notes: ["שעה נסיעה"] }
+        { id: "x-xmastrain", title: "לנסות להשיג כרטיסים לרכבת חג המולד ההיסטורית", time: "10:30", icon: "🚂",
+          notes: ["פוטסדאמר פלאץ, רציף 13", "הנסיעה יוצאת ב-11:15 לאורנינבורג וחוזרת לפוטסדאמר פלאץ ב-13:05", "אזל באינטרנט – מעט כרטיסים אחרונים נמכרים על הרציף לפני היציאה", "נועם 8 € · מבוגר 25 € (מחלקה 3) · אין הנחת נכות", "ה-WelcomeCard לא תקף ברכבת הזו · אין שירותים ברכבת", "אם לא מצליחים: ניסיון נוסף ב-13:45 (להניגסדורף), אותו רציף"],
+          maps: "S-Bahnhof Potsdamer Platz Berlin" },
+        { id: "x-memorial", title: "אנדרטת השואה", time: "11:00", icon: "🕯️",
+          notes: ["כ-10 דק' הליכה מפוטסדאמר פלאץ", "שדה האבנים פתוח תמיד · מרכז המידע מתחת לאנדרטה: ג׳–א׳ מ-10:00, כניסה חינם"],
+          maps: "Denkmal für die ermordeten Juden Europas Berlin" },
       ]
     },
     {
@@ -157,6 +152,15 @@ window.TRIP = {
   ],
   // "מקומות ששווה לראות" – מתחילים כאן
   extras: [
+        { id: "d4-bio", title: "Biosphäre Potsdam", icon: "🦋", notes: ["שעה נסיעה מהמלון"], maps: "Biosphäre Potsdam" },
+        { id: "d4-dutch", title: "הרובע ההולנדי והמדרחוב", icon: "🧱", slot: "13:00–15:30",
+          notes: ["רבע שעה מהביוספרה", "חלונות ראווה של בוטיקים וגלריות"], maps: "Holländisches Viertel Potsdam" },
+        { id: "d4-sanssouci", title: "ארמון סנסוסי והגנים", icon: "🏰",
+          notes: ["20 דק' הליכה מהרובע", "לראות באור יום"], maps: "Schloss Sanssouci Potsdam" },
+        { id: "d4-blue", title: "שוק \"הזוהר הכחול\" – היום Potsdamer Weihnachtszauber", icon: "💙", slot: "מ-16:00",
+          notes: ["במדרחוב Brandenburger Straße", "יש משטח החלקה וגלגל ענק!", "פתוח בשבת עד 22:00"], maps: "Potsdamer Weihnachtszauber Brandenburger Straße Potsdam" },
+        { id: "d4-dutchmarket", title: "שוק חג המולד ברובע ההולנדי", icon: "🎄",
+          notes: ["⚠️ שוק סינטרקלאס מתקיים השנה רק ב-12–13.12, אחרי הטיול"], maps: "Holländisches Viertel Potsdam" },
     { id: "x-gemalde", title: "Gemäldegalerie – ציורי המאסטרים", icon: "🖼️", notes: ["אולם רמברנדט (16 ציורים), ורמיר, קאראווג'ו, דירר, ברויגל", "נועם נכנס חינם (עד גיל 18)", "סגור בשני"], maps: "Gemäldegalerie Matthäikirchplatz Berlin", book: "https://www.smb.museum/museen-einrichtungen/gemaeldegalerie/", bookLabel: "🎟️ אתר וכרטיסים" },
     { id: "d2-zoo", title: "גן החיות של ברלין", icon: "🐧", notes: ["7 דק' הליכה מהמלון", "בחורף פתוח 9:00–16:30"], maps: "Zoologischer Garten Berlin", book: "https://www.zoo-berlin.de", bookLabel: "🎟️ לקנות כרטיס" },
     { id: "x-spy", title: "מוזיאון הריגול", icon: "🕵️", notes: ["10 דק' הליכה מאנדרטת השואה"], maps: "Deutsches Spionagemuseum Berlin" },
