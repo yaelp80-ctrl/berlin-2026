@@ -328,7 +328,9 @@ function renderTrip() {
     </div>
     <h3>⭐ מקומות ששווה לראות</h3>
     <div class="card">${worth.map(it => itemHTML(it, { worth: true })).join("") || `<div class="empty">הרשימה ריקה</div>`}</div>`;
-  const sel = $(".dchip.sel"); sel && sel.scrollIntoView({ inline: "center", block: "nearest" });
+  const sel = $(".dchip.sel"), bar = sel && sel.parentElement;
+  /* ממרכזים רק את שורת הימים לרוחב – בלי להקפיץ את הדף למעלה */
+  if (bar) bar.scrollLeft = sel.offsetLeft - (bar.clientWidth - sel.offsetWidth) / 2;
   window.TICKETS && window.TICKETS.heroFlights();
 }
 
