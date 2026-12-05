@@ -95,6 +95,10 @@ window.TRIP = {
         { id: "x-memorial", title: "אנדרטת השואה", icon: "🕯️", slot: "בוקר",
           notes: ["משם לגמלדגלרי כ-15 דק' הליכה", "שדה האבנים פתוח תמיד · מרכז המידע מתחת לאנדרטה: ג׳–א׳ מ-10:00, כניסה חינם"],
           maps: "Denkmal für die ermordeten Juden Europas Berlin" },
+        { id: "x-gemalde", title: "Gemäldegalerie – ציורי המאסטרים", icon: "🖼️", notes: ["אולם רמברנדט (16 ציורים), ורמיר, קאראווג'ו, דירר, ברויגל", "נועם נכנס חינם (עד גיל 18)", "סגור בשני"], maps: "Gemäldegalerie Matthäikirchplatz Berlin", book: "https://www.smb.museum/museen-einrichtungen/gemaeldegalerie/", bookLabel: "🎟️ אתר וכרטיסים" },
+        { id: "x-illuseum", title: "Illuseum – מוזיאון האשליות", icon: "🌀",
+          notes: ["מהגמלדגלרי: הליכה לפוטסדאמר פלאץ ואז U2 ישיר לאלכסנדרפלאץ (כ-25 דק')", "שבת 10:00–20:00 · ביקור 60–90 דק'", "עם WelcomeCard כ-25% הנחה", "לקחת טלפון – ההסברים לתצוגות דיגיטליים"],
+          maps: "Illuseum Berlin Karl-Liebknecht-Straße 9" },
       ]
     },
     {
@@ -161,8 +165,7 @@ window.TRIP = {
           notes: ["במדרחוב Brandenburger Straße", "יש משטח החלקה וגלגל ענק!", "פתוח בשבת עד 22:00"], maps: "Potsdamer Weihnachtszauber Brandenburger Straße Potsdam" },
         { id: "d4-dutchmarket", title: "שוק חג המולד ברובע ההולנדי", icon: "🎄",
           notes: ["⚠️ שוק סינטרקלאס מתקיים השנה רק ב-12–13.12, אחרי הטיול"], maps: "Holländisches Viertel Potsdam" },
-    { id: "x-gemalde", title: "Gemäldegalerie – ציורי המאסטרים", icon: "🖼️", notes: ["אולם רמברנדט (16 ציורים), ורמיר, קאראווג'ו, דירר, ברויגל", "נועם נכנס חינם (עד גיל 18)", "סגור בשני"], maps: "Gemäldegalerie Matthäikirchplatz Berlin", book: "https://www.smb.museum/museen-einrichtungen/gemaeldegalerie/", bookLabel: "🎟️ אתר וכרטיסים" },
-    { id: "d2-zoo", title: "גן החיות של ברלין", icon: "🐧", notes: ["7 דק' הליכה מהמלון", "בחורף פתוח 9:00–16:30"], maps: "Zoologischer Garten Berlin", book: "https://www.zoo-berlin.de", bookLabel: "🎟️ לקנות כרטיס" },
+        { id: "d2-zoo", title: "גן החיות של ברלין", icon: "🐧", notes: ["7 דק' הליכה מהמלון", "בחורף פתוח 9:00–16:30"], maps: "Zoologischer Garten Berlin", book: "https://www.zoo-berlin.de", bookLabel: "🎟️ לקנות כרטיס" },
     { id: "x-spy", title: "מוזיאון הריגול", icon: "🕵️", notes: ["10 דק' הליכה מאנדרטת השואה"], maps: "Deutsches Spionagemuseum Berlin" },
     { id: "x-kadewe", title: "KaDeWe", icon: "🛍️", notes: ["12 דק' הליכה מהמלון"], maps: "KaDeWe Berlin" },
     { id: "x-icebar", title: "Ice Bar", icon: "🧊", notes: ["🔗 לשלב ביום אחד (הכל על קו U5): מוזיאון האשליות → Ice Bar (פתוח מ-15:00) → מוזיאון משחקי המחשב (פתוח עד 20:00)", "6 דק' הליכה מ-Haus Schwarzenberg"], maps: "Icebar Berlin" },
