@@ -96,8 +96,11 @@ window.TRIP = {
           notes: ["משם לגמלדגלרי כ-15 דק' הליכה", "שדה האבנים פתוח תמיד · מרכז המידע מתחת לאנדרטה: ג׳–א׳ מ-10:00, כניסה חינם"],
           maps: "Denkmal für die ermordeten Juden Europas Berlin" },
         { id: "x-gemalde", title: "Gemäldegalerie – ציורי המאסטרים", icon: "🖼️", notes: ["אולם רמברנדט (16 ציורים), ורמיר, קאראווג'ו, דירר, ברויגל", "נועם נכנס חינם (עד גיל 18)", "סגור בשני"], maps: "Gemäldegalerie Matthäikirchplatz Berlin", book: "https://www.smb.museum/museen-einrichtungen/gemaeldegalerie/", bookLabel: "🎟️ אתר וכרטיסים" },
+        { id: "x-upper", title: "צהריים: Upper Grill & Bar", icon: "🥩", slot: "צהריים",
+          notes: ["מהגמלדגלרי: הליכה לפוטסדאמר פלאץ ואז S1/S2/S25 עד Oranienburger Straße (3 תחנות), ועוד כ-7 דק' הליכה", "מה מזמינים: הצלעות (המפורסמות), אנטריקוט, ומרק צ'דר", "פתוח מ-12:00 · משם ל-Illuseum כ-10 דק' הליכה"],
+          maps: "Upper Grill & Bar Oranienburger Str. 4 Berlin" },
         { id: "x-illuseum", title: "Illuseum – מוזיאון האשליות", icon: "🌀",
-          notes: ["מהגמלדגלרי: הליכה לפוטסדאמר פלאץ ואז U2 ישיר לאלכסנדרפלאץ (כ-25 דק')", "שבת 10:00–20:00 · ביקור 60–90 דק'", "עם WelcomeCard כ-25% הנחה", "לקחת טלפון – ההסברים לתצוגות דיגיטליים"],
+          notes: ["מ-Upper Grill: כ-10 דק' הליכה", "שבת 10:00–20:00 · ביקור 60–90 דק'", "עם WelcomeCard כ-25% הנחה", "לקחת טלפון – ההסברים לתצוגות דיגיטליים"],
           maps: "Illuseum Berlin Karl-Liebknecht-Straße 9" },
       ]
     },
