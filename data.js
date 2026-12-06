@@ -143,10 +143,10 @@ window.TRIP = {
     },
     {
       date: "2026-12-08", name: "יום שלישי", title: "פארק מים טרופי", art: "palm", transport: "RE2",
-      transportNote: "כרטיס רכבת בין-עירוני הלוך-חזור, RE2 – קונים מראש ב-DB Navigator",
+      transportNote: "Brandenburg-Berlin-Ticket – 36.50 € לשניכם יחד, הלוך-חזור, כולל S-Bahn · בימי חול תקף רק מ-9:00",
       tips: ["אסור להכניס אוכל מבחוץ – להכין כריך לרכבת", "לא לשכוח בגדי ים!"],
       items: [
-        { id: "d7-train", title: "רכבת RE2 לפארק", icon: "🚆", notes: ["כרטיס מראש באפליקציית DB Navigator"], book: "https://www.bahn.de", bookLabel: "🎟️ DB / bahn.de" },
+        { id: "d7-train", title: "רכבת RE2 לפארק", icon: "🚆", notes: ["כרטיס: Brandenburg-Berlin-Ticket ב-DB Navigator – 36.50 € לעד 5 אנשים, כל היום", "תקף רק מ-9:00 – לא לעלות על רכבת לפני!", "עד 12.12 ה-RE2 לא עובר ב-Hauptbahnhof – עולים ב-Ostkreuz", "יורדים ב-Brand Tropical Islands ומשם שאטל חינם (פעם בשעה)"], book: "https://www.bahn.de", bookLabel: "🎟️ DB / bahn.de" },
         { id: "d7-park", title: "Tropical Islands", icon: "🌴",
           notes: ["פתוח 8:00–23:30", "לקנות באתר כרטיס Reduce – מלווה חינם", "יש צמיד פטור מתור", "השכרת מגבות במקום"],
           maps: "Tropical Islands Krausnick", book: "https://www.tropical-islands.de", bookLabel: "🎟️ לקנות כרטיס" },
