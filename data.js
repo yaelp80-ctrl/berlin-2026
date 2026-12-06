@@ -117,13 +117,13 @@ window.TRIP = {
       date: "2026-12-06", name: "יום ראשון", title: "דינוזאורים ומופע", art: "dino", transport: "AB",
       tips: ["🛍️ ראשון פתוח לקניות! היום (6.12) החנויות, הקניונים והסופרים בברלין פתוחים – רובם 13:00–18:00 (חנויות קטנות – לבדוק)", "המוזיאון והמופע 15 דק' הליכה זה מזה"],
       items: [
-        { id: "d5-museum", title: "מוזיאון הטבע Museum für Naturkunde", time: "11:00", hard: true, icon: "🦕",
-          notes: ["חצי שעה מהמלון", "כדאי שעתיים", "פתוח 10:00–18:00, סגור בשני"], maps: "Museum für Naturkunde Berlin" },
-        { id: "d5-cowei", title: "מסעדת Cowei – אוכל יפני", time: "13:30", hard: true, icon: "🍜",
-          notes: ["להזמין מקום!", "ליד Hackescher Markt", "פתוח 12:00–22:00"], maps: "Cowei James-Simon-Park 152 Berlin",
+        { id: "d5-museum", title: "מוזיאון הטבע Museum für Naturkunde", time: "10:15", hard: true, icon: "🦕",
+          notes: ["לצאת מהמלון ב-9:45 (חצי שעה נסיעה)", "נכנסים רק עם כרטיס לחלון זמן – להזמין באתר לפני (הנחה עם WelcomeCard)", "פתוח מ-10:00 · בפתיחה פחות עמוס", "לצאת מהמוזיאון עד 12:50"], maps: "Museum für Naturkunde Berlin" },
+        { id: "d5-cowei", title: "מסעדת Cowei – אוכל יפני", time: "13:15", hard: true, icon: "🍜",
+          notes: ["להזמין מקום!", "מהמוזיאון כ-20 דק' (הליכה או טראם – לפי גוגל מפות)", "ליד Hackescher Markt · פתוח 12:00–22:00", "לצאת מהמסעדה עד 14:40"], maps: "Cowei James-Simon-Park 152 Berlin",
           book: "https://www.cowei-berlin.de", call: "+493060051647" },
         { id: "d5-show", title: "Blinded by Delight – Friedrichstadt-Palast", time: "15:30", hard: true, icon: "🎭",
-          notes: ["להגיע ב-15:15", "25 דק' נסיעה", "שולם מראש – 2 כרטיסים"], maps: "Friedrichstadt-Palast Berlin", ticket: "show" }
+          notes: ["להגיע ב-15:00 – יש תור למלתחה למעילים", "מ-Cowei כ-15 דק' הליכה", "שולם מראש – 2 כרטיסים", "המופע נגמר בערך ב-18:00"], maps: "Friedrichstadt-Palast Berlin", ticket: "show" }
       ]
     },
     {
