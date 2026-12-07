@@ -318,6 +318,15 @@ function renderTrip() {
     .sort((a, b) => (shared.items[a.id]?.s === "done") - (shared.items[b.id]?.s === "done"));
   $("#v-trip").innerHTML = heroHTML() + `
     <div class="days">${T.days.map((x, i) => `<button class="dchip ${i === selDay ? "sel" : ""} ${i === di ? "today" : ""}" data-day="${i}"><small>${x.name.replace("יום ", "")}</small><b>${fmtDate(x.date)}</b></button>`).join("")}</div>
+${selDay < todayIdx() ? `
+    <div class="card">
+      <div class="dayhead"><div><div class="muted">${d.name} · ${fmtDate(d.date)}</div><h2>${esc(d.title)}</h2></div>${ART[d.art] || ""}</div>
+      <h3 style="margin:12px 0 4px">✓ מה עשינו</h3>
+      <div class="pastlist">${items.filter(it => shared.items[it.id]?.s === "done").map(it => `<div class="pastit"><span class="ic">${it.icon || ""}</span>${esc(it.title)}</div>`).join("") || `<div class="empty">לא סומן כלום ביום הזה</div>`}</div>
+      <h3 style="margin:16px 0 4px">📸 תמונות מהיום</h3>
+      <div id="dayphotos" data-di="${selDay}"></div>
+    </div>
+` : `
     <div class="card">
       <div class="dayhead"><div><div class="muted">${d.name} · ${fmtDate(d.date)}</div><h2>${esc(d.title)}</h2>
         <div class="tags"><span class="tag tr">🚇 ${esc(d.transport === "RE2" ? "רכבת RE2" : d.transport)}</span>
@@ -325,15 +334,16 @@ function renderTrip() {
         <span class="tag">🌇 ${sun.set}</span></div></div>${ART[d.art] || ""}</div>
       ${d.transportNote ? `<div class="muted" style="margin-top:8px">🎫 ${esc(d.transportNote)}</div>` : ""}
       ${(d.tips || []).map(t => `<div class="tip">💡 ${esc(t)}</div>`).join("")}
-      ${selDay < todayIdx() ? `<div class="tip">🔒 היום הזה כבר עבר – נעול לעריכה</div>` : ""}
       <div style="margin-top:6px">${items.map(it => itemHTML(it, { day: selDay })).join("") || `<div class="empty">אין כלום ביום הזה – יום חופשי! 🎉</div>`}</div>
     </div>
+`}
     <h3>⭐ מקומות ששווה לראות</h3>
     <div class="card">${worth.map(it => itemHTML(it, { worth: true })).join("") || `<div class="empty">הרשימה ריקה</div>`}</div>`;
   const sel = $(".dchip.sel"), bar = sel && sel.parentElement;
   /* ממרכזים רק את שורת הימים לרוחב – בלי להקפיץ את הדף למעלה */
   if (bar) bar.scrollLeft = sel.offsetLeft - (bar.clientWidth - sel.offsetWidth) / 2;
   window.TICKETS && window.TICKETS.heroFlights();
+  window.PHOTOS && window.PHOTOS.mount();
 }
 
 /* ---------- רשימות אריזה (אישיות) ---------- */
