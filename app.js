@@ -106,6 +106,8 @@ function placeOf(it) {
   if (day != null && st.s !== "done" && !it.hard && day < todayIdx()) return null;
   return day;
 }
+/* יום סגור = יום שעבר, או יום שסגרנו ידנית (T.closedThrough) */
+function isPast(i) { return i < todayIdx() || i <= (T.closedThrough ?? -1); }
 function todayIdx() {
   const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date()).map(x => [x.type, x.value]));
   const today = `${p.year}-${p.month}-${p.day}`;
@@ -264,7 +266,7 @@ function placeSheet(id) {
 const mapsLink = it => it.mapsUrl || (it.maps ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(it.maps) : null);
 function itemHTML(it, opts = {}) {
   const st = shared.items[it.id] || {}, done = st.s === "done";
-  const locked = !opts.worth && opts.day != null && opts.day < todayIdx(); /* יום שעבר – נעול לעריכה */
+  const locked = !opts.worth && opts.day != null && isPast(opts.day); /* יום שעבר – נעול לעריכה */
   const m = mapsLink(it);
   const acts = [
     m && `<a class="btn" href="${m}" target="_blank" rel="noopener">📍 ניווט</a>`,
@@ -318,11 +320,11 @@ function renderTrip() {
     .sort((a, b) => (shared.items[a.id]?.s === "done") - (shared.items[b.id]?.s === "done"));
   $("#v-trip").innerHTML = heroHTML() + `
     <div class="days">${T.days.map((x, i) => `<button class="dchip ${i === selDay ? "sel" : ""} ${i === di ? "today" : ""}" data-day="${i}"><small>${x.name.replace("יום ", "")}</small><b>${fmtDate(x.date)}</b></button>`).join("")}</div>
-${selDay < todayIdx() ? `
+${isPast(selDay) ? `
     <div class="card">
       <div class="dayhead"><div><div class="muted">${d.name} · ${fmtDate(d.date)}</div><h2>${esc(d.title)}</h2></div>${ART[d.art] || ""}</div>
       <h3 style="margin:12px 0 4px">✓ מה עשינו</h3>
-      <div class="pastlist">${items.filter(it => shared.items[it.id]?.s === "done").map(it => `<div class="pastit"><span class="ic">${it.icon || ""}</span>${esc(it.title)}</div>`).join("") || `<div class="empty">לא סומן כלום ביום הזה</div>`}</div>
+      <div class="pastlist">${items.filter(it => shared.items[it.id]?.s === "done").map(it => `<div class="pastit"><button class="ph1" data-ph1="${it.id}" aria-label="תמונה">📷</button><span class="ic">${it.icon || ""}</span>${esc(it.title)}</div>`).join("") || `<div class="empty">לא סומן כלום ביום הזה</div>`}</div>
     </div>
 ` : `
     <div class="card">
@@ -340,6 +342,7 @@ ${selDay < todayIdx() ? `
   /* ממרכזים רק את שורת הימים לרוחב – בלי להקפיץ את הדף למעלה */
   if (bar) bar.scrollLeft = sel.offsetLeft - (bar.clientWidth - sel.offsetWidth) / 2;
   window.TICKETS && window.TICKETS.heroFlights();
+  window.PHOTOS && window.PHOTOS.mount();
 }
 
 /* ---------- רשימות אריזה (אישיות) ---------- */
@@ -466,7 +469,7 @@ $("#v-trip").addEventListener("click", e => {
     const note = closedNote(it.id);
     sheet(`<h2>${it.icon || ""} ${esc(it.title)}</h2><div class="muted">לאיזה יום להעביר?</div>
       ${note ? `<div class="banner" style="margin-top:8px">🚫 ${note}</div>` : ""}
-      <div class="grid">${T.days.map((x, i) => { const cl = (closedOn(it.id, i) || i < todayIdx()) && placeOf(it) !== i;
+      <div class="grid">${T.days.map((x, i) => { const cl = (closedOn(it.id, i) || isPast(i)) && placeOf(it) !== i;
         return `<button class="dchip ${placeOf(it) === i ? "sel" : ""} ${cl ? "closed" : ""}" ${cl ? "disabled" : `data-to="${i}"`}><small>${x.name.replace("יום ", "")}</small><b>${fmtDate(x.date)}</b>${cl ? `<small class="cl">${i < todayIdx() ? "עבר" : "סגור"}</small>` : ""}</button>`; }).join("")}</div>`);
     $("#sheet").onclick = ev => { const b = ev.target.closest("[data-to]"); if (!b) return;
       const to = +b.dataset.to; setItem(it.id, it.xmas ? { day: to } : { s: null, day: to === it.home ? undefined : to }); window.XMASVIEW && window.XMASVIEW.render(); closeSheet(); selDay = to; renderTrip();

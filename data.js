@@ -27,6 +27,8 @@ window.TRIP = {
             checkin: "אין צ'ק־אין אונליין – בדלפק Blue Bird בשדה עם הדרכונים, להגיע 3 שעות לפני ההמראה (עד 11:50)",
             emergency: { tel: "0553321695", label: "Max Travel – קו חירום", hours: "רק ביום הטיסה, בין 1:00 ל-6:00 בבוקר (שעון ישראל)" } }
   },
+  // ימים שסגרנו ידנית לעריכה (עד האינדקס הזה כולל) – 5 = שני 7.12
+  closedThrough: 5,
   days: [
     {
       date: "2026-12-02", name: "יום רביעי", title: "נוחתים בברלין!", art: "plane", transport: "ABC",
@@ -139,15 +141,6 @@ window.TRIP = {
         { id: "x-computer", title: "מוזיאון משחקי המחשב", icon: "🕹️", slot: "אחרי האוכל",
           notes: ["Karl-Marx-Allee 93a · פתוח היום עד 20:00", "תחנה: U5 Weberwiese", "⚠️ מ-18:00 שיבושים ב-U5 בגלל הדלקת החנוכה בשער ברנדנבורג"],
           maps: "Computerspielemuseum Berlin" },
-        { id: "d6-mystica", title: "חנות גותית: Mystica", icon: "🦇",
-          notes: ["Warschauer Str. 60 · פתוח 12:00–20:00", "מהמוזיאון: כ-1.1 ק\"מ – 15 דק' הליכה, או U5 שתי תחנות עד Frankfurter Tor", "קטנה: בגדים, טארוט ובובות גותיות"],
-          maps: "Mystica Warschauer Str. 60 Berlin" },
-        { id: "d6-darkstore", title: "חנות גותית: Darkstore", icon: "🖤",
-          notes: ["Boxhagener Str. 23 · פתוח 12:00–20:00", "מ-Mystica: כ-550 מ' – 7 דק' הליכה", "הגדולה באזור: בגדים, נעליים, תכשיטים"],
-          maps: "Darkstore Boxhagener Str. 23 Berlin" },
-        { id: "d6-darkstore2", title: "חנות גותית: Darkstore II", icon: "💀",
-          notes: ["Boxhagener Str. 24 · ממש צמודה ל-Darkstore", "הרבה פריטים במבצע"],
-          maps: "Darkstore II Boxhagener Str. 24 Berlin" },
         { id: "x-ice-horstdohm", title: "החלקה על הקרח: Horst-Dohm-Eisstadion (עם מסלול 400 מ')", icon: "⛸️", time: "19:00",
           notes: ["היום (שני) פתוח רק בערב: 19:00–22:00 (לפי גוגל מפות)", "Fritz-Wildung-Str. 9, וילמרסדורף · רחבה ענקית + טבעת החלקה של 400 מ'", "🏨 מהמלון: כ-20 דק' – U3 מתחנת Augsburger Straße (ליד המלון) ישירות עד Heidelberger Platz (5 תחנות, כ-8 דק'), ומשם כ-10 דק' הליכה · במונית כ-10 דק'", "מאזור החנויות (Warschauer Str.): רכבת טבעת S41/S42 עד Heidelberger Platz + הליכה, כ-45 דק'", "כניסה כ-4 € / מוזל 2 € + השכרת מחליקיים · כדאי להביא מזומן", "לבוא קצת לפני 19:00 – לפעמים יש תור בקופה"],
           maps: "Horst-Dohm-Eisstadion Fritz-Wildung-Straße 9 Berlin" },
