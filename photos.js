@@ -30,16 +30,18 @@
 
   const urls = [];
   async function mount() {
-    const box = $("#dayphotos"); if (!box) return;
-    const di = box.dataset.di;
+    const boxes = [...document.querySelectorAll(".phbox[data-phkey]")]; if (!boxes.length) return;
     urls.splice(0).forEach(u => URL.revokeObjectURL(u));
-    const ks = (await keys()).filter(k => String(k).startsWith(di + ":")).sort();
-    const tiles = [];
-    for (const k of ks) { const b = await get(k); if (!b) continue; const u = URL.createObjectURL(b); urls.push(u);
-      tiles.push(`<button class="ph" data-phopen="${k}" style="background-image:url('${u}')" aria-label="תמונה"></button>`); }
-    if ($("#dayphotos") !== box) return;
-    box.innerHTML = `<div class="phgrid">${tiles.join("")}<label class="ph add">＋<small>להוסיף תמונות</small><input type="file" accept="image/*" multiple data-phadd="${di}" hidden></label></div>
-      <div class="muted" style="font-size:11px;margin-top:6px">התמונות נשמרות רק בטלפון הזה</div>`;
+    const all = (await keys()).map(String).sort();
+    for (const box of boxes) {
+      if (!box.isConnected) continue;
+      const key = box.dataset.phkey, ks = all.filter(k => k.startsWith(key + ":"));
+      if (box.dataset.onlyif && !ks.length) { box.innerHTML = ""; continue; }
+      const tiles = [];
+      for (const k of ks) { const b = await get(k); if (!b) continue; const u = URL.createObjectURL(b); urls.push(u);
+        tiles.push(`<button class="ph" data-phopen="${k}" style="background-image:url('${u}')" aria-label="תמונה"></button>`); }
+      box.innerHTML = `${box.dataset.title ? `<h3 style="margin:16px 0 4px">${box.dataset.title}</h3>` : ""}<div class="phrow">${tiles.join("")}${box.dataset.onlyif ? "" : `<label class="ph add">＋<small>תמונה</small><input type="file" accept="image/*" multiple data-phadd="${key}" hidden></label>`}</div>`;
+    }
   }
 
   async function show(k) {
@@ -54,10 +56,10 @@
 
   document.addEventListener("change", async e => {
     const inp = e.target.closest("[data-phadd]"); if (!inp || !inp.files.length) return;
-    const di = inp.dataset.phadd, files = [...inp.files];
+    const key = inp.dataset.phadd, files = [...inp.files];
     try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch {}
     let n = 0;
-    for (const f of files) { await put(`${di}:${Date.now()}-${n}`, await shrink(f)); n++; }
+    for (const f of files) { await put(`${key}:${Date.now()}-${n}`, await shrink(f)); n++; }
     window.APP && window.APP.toast && window.APP.toast(n === 1 ? "התמונה נשמרה 📸" : `${n} תמונות נשמרו 📸`);
     mount();
   });
@@ -72,11 +74,13 @@
   });
 
   const css = document.createElement("style");
-  css.textContent = `.phgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
-.ph{aspect-ratio:1;border-radius:12px;border:0;background:#0002 center/cover no-repeat;padding:0;cursor:pointer}
+  css.textContent = `.phrow{display:flex;gap:6px;overflow-x:auto;margin-top:6px;padding-bottom:2px}
+.ph{flex:0 0 72px;width:72px;height:72px;border-radius:12px;border:0;background:#0002 center/cover no-repeat;padding:0;cursor:pointer}
 .ph.add{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:26px;border:2px dashed var(--muted);background:transparent;color:inherit}
-.ph.add small{font-size:11px;margin-top:2px}
-.pastit{padding:8px 2px;border-bottom:1px solid #8883;display:flex;gap:8px;align-items:center}
+.ph.add{font-size:22px}
+.ph.add small{font-size:10px;margin-top:0}
+.pastit{padding:10px 2px;border-bottom:1px solid #8883}
+.pastt{display:flex;gap:8px;align-items:center;font-weight:600}
 .pastit:last-child{border-bottom:0}
 #phview{position:fixed;inset:0;z-index:60;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center}
 #phview.on{display:flex}
