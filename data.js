@@ -133,6 +133,9 @@ window.TRIP = {
         { id: "d6-graffiti", title: "סדנת גרפיטי פרטית", time: "10:00", hard: true, icon: "🖌️",
           notes: ["⚠️ נקודת מפגש חדשה (שיפוצים): מגרש הכדורסל ב-Caroline-Michaelis-Straße 15", "ברכבת: U6 עד Schwartzkopffstraße. אם הולכים לפי כתובת – Schwartzkopffstraße 11, ומשם לפי הניווט", "להשאיר זמן לדרך כדי להגיע בזמן", "המדריך: דוד – לכתוב לו בוואטסאפ או להתקשר כשמגיעים (+49 152 0800 7769)", "שאלות מראש: Sylvain ‏(+49 177 6277221)"],
           mapsUrl: "https://maps.google.com/?q=Basketball+Court,+Caroline-Michaelis-Stra%C3%9Fe+15,+10115+Berlin", whatsapp: "4915208007769", waName: "דוד", call: "+4915208007769", ticket: "graffiti" },
+        { id: "d6-sushi", title: "צהריים: סושי ב-Arata", icon: "🍣", slot: "אחרי הסדנה",
+          notes: ["Torstraße 223 · כ-10 דק' מהסדנה", "שני 12:00–22:00 · מבקרים: 'הסושי הכי טוב בברלין' – לנסות את ה-Dragon Roll", "גיבוי: SHINJU, Torstraße 210 (סושי + ראמן, מזומן בלבד)"],
+          maps: "Arata Sushi Torstraße 223 Berlin" },
         { id: "d6-neotokyo", title: "חנות Neo Tokyo", icon: "🎌", notes: ["19 דק' ברכבת"], maps: "Neo Tokyo Berlin" },
         { id: "d6-modulor", title: "Modulor – חנות ענקית לחומרי ציור ויצירה", icon: "✏️",
           notes: ["2 קומות של חומרי יצירה", "במוריצפלאץ, קרויצברג (U8)", "לבדוק שעות פתיחה לפני – במקורות יש שעות שונות"], maps: "Modulor Prinzenstraße 85 Berlin" },
@@ -168,6 +171,8 @@ window.TRIP = {
   ],
   // "מקומות ששווה לראות" – מתחילים כאן
   extras: [
+      { id: "x-ice-neukolln", title: "החלקה: Eisstadion Neukölln", icon: "⛸️", notes: ["משטחים גדולים בחוץ · ב׳–שבת 9:00–21:30", "Oderstraße 182 · כניסה 4 € / מוזל 2 €"], maps: "Eisstadion Neukölln Oderstraße 182 Berlin" },
+      { id: "x-ice-horstdohm", title: "החלקה: Horst-Dohm-Eisstadion (הכי גדול)", icon: "⛸️", notes: ["6,170 מ\"ר + טבעת 400 מ' · בשני: רק בערב (בשנה שעברה 19:30–22:00)", "Fritz-Wildung-Str. 9 · כ-20 דק' מהמלון · כניסה 4 € / מוזל 2 €"], maps: "Horst-Dohm-Eisstadion Fritz-Wildung-Straße 9 Berlin" },
         { id: "d4-bio", title: "Biosphäre Potsdam", icon: "🦋", notes: ["שעה נסיעה מהמלון"], maps: "Biosphäre Potsdam" },
         { id: "d4-dutch", title: "הרובע ההולנדי והמדרחוב", icon: "🧱", slot: "13:00–15:30",
           notes: ["רבע שעה מהביוספרה", "חלונות ראווה של בוטיקים וגלריות"], maps: "Holländisches Viertel Potsdam" },
