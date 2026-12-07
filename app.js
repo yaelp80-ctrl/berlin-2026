@@ -264,6 +264,7 @@ function placeSheet(id) {
 const mapsLink = it => it.mapsUrl || (it.maps ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(it.maps) : null);
 function itemHTML(it, opts = {}) {
   const st = shared.items[it.id] || {}, done = st.s === "done";
+  const locked = !opts.worth && opts.day != null && opts.day < todayIdx(); /* יום שעבר – נעול לעריכה */
   const m = mapsLink(it);
   const acts = [
     m && `<a class="btn" href="${m}" target="_blank" rel="noopener">📍 ניווט</a>`,
@@ -271,21 +272,21 @@ function itemHTML(it, opts = {}) {
     it.call && `<a class="btn" href="tel:${it.call}">📞 התקשרות</a>`,
     it.whatsapp && `<a class="btn wa" href="https://wa.me/${it.whatsapp}" target="_blank" rel="noopener">💬 ${it.waName || "Sylvain"}</a>`,
     opts.worth && `<button class="btn" data-done="${it.id}">✓ היינו כאן</button>`,
-    `<button class="btn" data-move="${it.id}">⇄ ${opts.worth ? "להעביר ליום" : "יום אחר"}</button>`
+    !locked && `<button class="btn" data-move="${it.id}">⇄ ${opts.worth ? "להעביר ליום" : "יום אחר"}</button>`
   ].filter(Boolean).join("");
   const time = it.time ? `<span class="time ${it.hard ? "hard" : ""}">${esc(it.time)}</span>` :
     it.slot ? `<span class="time">${esc(it.slot)}</span>` : "";
   const origin = opts.worth && it.home != null ? `<div class="from">במקור: ${T.days[it.home].name} ${fmtDate(T.days[it.home].date)}</div>` :
     !opts.worth && it.home !== opts.day ? `<div class="from">הועבר לכאן</div>` : "";
   return `<div class="item ${done ? "done" : ""}" data-id="${it.id}">
-    <button class="check" data-done="${it.id}" aria-label="ראינו">✓</button>
+    ${locked ? `<span class="check" style="opacity:${done ? 1 : .35}">✓</span>` : `<button class="check" data-done="${it.id}" aria-label="ראינו">✓</button>`}
     <div><div class="ttl ${hasSheet(it.id) ? "has-place" : ""}" ${hasSheet(it.id) ? `data-place="${it.id}"` : ""}>${time}<span class="ic">${it.icon || ""}</span>${esc(it.title)}${hasSheet(it.id) ? `<span class="more">ⓘ</span>` : ""}</div>
       ${origin}
       ${hoursOf(it) ? `<div class="hrs">🕓 ${esc(hoursOf(it))}</div>` : ""}
       ${PL[it.id]?.bwc ? `<div class="bwc">🎫 WelcomeCard: ${esc(PL[it.id].bwc)}</div>` : ""}
       ${notesOf(it).length ? `<ul class="notes">${notesOf(it).map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}
       <div class="acts">${acts}</div></div>
-    <div class="side">${opts.worth ? `<button class="x" data-del="${it.id}" aria-label="למחוק מהרשימה">✕</button>` : `<button class="x" data-skip="${it.id}" aria-label="לא נספיק">✕</button>`}</div>
+    <div class="side">${locked ? "" : opts.worth ? `<button class="x" data-del="${it.id}" aria-label="למחוק מהרשימה">✕</button>` : `<button class="x" data-skip="${it.id}" aria-label="לא נספיק">✕</button>`}</div>
   </div>`;
 }
 const fmtDate = s => { const [, m, d] = s.split("-"); return `${+d}.${+m}`; };
@@ -324,6 +325,7 @@ function renderTrip() {
         <span class="tag">🌇 ${sun.set}</span></div></div>${ART[d.art] || ""}</div>
       ${d.transportNote ? `<div class="muted" style="margin-top:8px">🎫 ${esc(d.transportNote)}</div>` : ""}
       ${(d.tips || []).map(t => `<div class="tip">💡 ${esc(t)}</div>`).join("")}
+      ${selDay < todayIdx() ? `<div class="tip">🔒 היום הזה כבר עבר – נעול לעריכה</div>` : ""}
       <div style="margin-top:6px">${items.map(it => itemHTML(it, { day: selDay })).join("") || `<div class="empty">אין כלום ביום הזה – יום חופשי! 🎉</div>`}</div>
     </div>
     <h3>⭐ מקומות ששווה לראות</h3>
@@ -458,8 +460,8 @@ $("#v-trip").addEventListener("click", e => {
     const note = closedNote(it.id);
     sheet(`<h2>${it.icon || ""} ${esc(it.title)}</h2><div class="muted">לאיזה יום להעביר?</div>
       ${note ? `<div class="banner" style="margin-top:8px">🚫 ${note}</div>` : ""}
-      <div class="grid">${T.days.map((x, i) => { const cl = closedOn(it.id, i) && placeOf(it) !== i;
-        return `<button class="dchip ${placeOf(it) === i ? "sel" : ""} ${cl ? "closed" : ""}" ${cl ? "disabled" : `data-to="${i}"`}><small>${x.name.replace("יום ", "")}</small><b>${fmtDate(x.date)}</b>${cl ? `<small class="cl">סגור</small>` : ""}</button>`; }).join("")}</div>`);
+      <div class="grid">${T.days.map((x, i) => { const cl = (closedOn(it.id, i) || i < todayIdx()) && placeOf(it) !== i;
+        return `<button class="dchip ${placeOf(it) === i ? "sel" : ""} ${cl ? "closed" : ""}" ${cl ? "disabled" : `data-to="${i}"`}><small>${x.name.replace("יום ", "")}</small><b>${fmtDate(x.date)}</b>${cl ? `<small class="cl">${i < todayIdx() ? "עבר" : "סגור"}</small>` : ""}</button>`; }).join("")}</div>`);
     $("#sheet").onclick = ev => { const b = ev.target.closest("[data-to]"); if (!b) return;
       const to = +b.dataset.to; setItem(it.id, it.xmas ? { day: to } : { s: null, day: to === it.home ? undefined : to }); window.XMASVIEW && window.XMASVIEW.render(); closeSheet(); selDay = to; renderTrip();
       toast(`הועבר ל${T.days[to].name} ${fmtDate(T.days[to].date)}`); };

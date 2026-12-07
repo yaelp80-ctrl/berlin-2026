@@ -148,6 +148,9 @@ window.TRIP = {
         { id: "d6-darkstore2", title: "חנות גותית: Darkstore II", icon: "💀",
           notes: ["Boxhagener Str. 24 · ממש צמודה ל-Darkstore", "הרבה פריטים במבצע"],
           maps: "Darkstore II Boxhagener Str. 24 Berlin" },
+        { id: "x-ice-horstdohm", title: "החלקה על הקרח: Horst-Dohm-Eisstadion (עם מסלול 400 מ')", icon: "⛸️", time: "19:00",
+          notes: ["היום (שני) פתוח רק בערב: 19:00–22:00 (לפי גוגל מפות)", "Fritz-Wildung-Str. 9, וילמרסדורף · רחבה ענקית + טבעת החלקה של 400 מ'", "מ-Warschauer Str.: רכבת טבעת S41/S42 עד Heidelberger Platz, ומשם כ-10 דק' הליכה · בסך הכול כ-45 דק'", "כניסה כ-4 € / מוזל 2 € + השכרת מחליקיים · כדאי להביא מזומן", "לבוא קצת לפני 19:00 – לפעמים יש תור בקופה"],
+          maps: "Horst-Dohm-Eisstadion Fritz-Wildung-Straße 9 Berlin" },
         { id: "x-ice-neukolln", title: "החלקה על הקרח: Eisstadion Neukölln", icon: "⛸️", slot: "אחרי החנויות",
           notes: ["היום (לפי גוגל מפות): 15:00–18:00 ו-19:00–21:30 · סגור בין 18:00 ל-19:00", "מ-Darkstore: מ-Warschauer Str. ברכבת S41/S42 (טבעת) עד Hermannstraße ומשם הליכה, כ-30 דק'", "מגיעים קצת לפני 15:00 – יש תור להשכרת מחליקיים", "Oderstraße 182, נויקלן · כניסה 4 € / מוזל 2 €", "אין לוקרים – לבוא עם תיק קטן ולהתלבש חם"],
           maps: "Eisstadion Neukölln Oderstraße 182 Berlin" },
@@ -191,7 +194,6 @@ window.TRIP = {
   ],
   // "מקומות ששווה לראות" – מתחילים כאן
   extras: [
-      { id: "x-ice-horstdohm", title: "החלקה: Horst-Dohm-Eisstadion (הכי גדול)", icon: "⛸️", notes: ["6,170 מ\"ר + טבעת 400 מ' · בשני: רק בערב (בשנה שעברה 19:30–22:00)", "Fritz-Wildung-Str. 9 · כ-20 דק' מהמלון · כניסה 4 € / מוזל 2 €"], maps: "Horst-Dohm-Eisstadion Fritz-Wildung-Straße 9 Berlin" },
         { id: "d4-bio", title: "Biosphäre Potsdam", icon: "🦋", notes: ["שעה נסיעה מהמלון"], maps: "Biosphäre Potsdam" },
         { id: "d4-dutch", title: "הרובע ההולנדי והמדרחוב", icon: "🧱", slot: "13:00–15:30",
           notes: ["רבע שעה מהביוספרה", "חלונות ראווה של בוטיקים וגלריות"], maps: "Holländisches Viertel Potsdam" },
