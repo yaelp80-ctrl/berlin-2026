@@ -159,7 +159,7 @@ window.TRIP = {
         { id: "d7-park", title: "Tropical Islands", icon: "🌴",
           notes: ["פתוח 8:00–23:30", "לקנות באתר כרטיס Reduce – מלווה חינם", "יש צמיד פטור מתור", "השכרת מגבות במקום"],
           maps: "Tropical Islands Krausnick", book: "https://www.tropical-islands.de", bookLabel: "🎟️ לקנות כרטיס" },
-        { id: "d7-lunch", title: "ארוחת צהריים במסעדה בפארק", icon: "🍽️" }
+        { id: "d7-lunch", title: "ארוחת צהריים במסעדה בפארק", icon: "🍽️", notes: ["🥩 Palm Beach – הכי מומלצת: סטייקים, בשר ודגים, נוף על הים הפנימי", "🍔 Mondial Food Court – מהיר: בורגר, פיצה, סושי (11:30–22:00, ~10–20 €)", "🍜 Sawadee – בופה (בערב ~30 € לאדם) · Aroi Dee – אסייתי", "לאכול לפני 12:00 או אחרי 14:00 – פחות תורים"] }
       ]
     },
     {
