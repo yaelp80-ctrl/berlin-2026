@@ -322,8 +322,9 @@ ${selDay < todayIdx() ? `
     <div class="card">
       <div class="dayhead"><div><div class="muted">${d.name} · ${fmtDate(d.date)}</div><h2>${esc(d.title)}</h2></div>${ART[d.art] || ""}</div>
       <h3 style="margin:12px 0 4px">✓ מה עשינו</h3>
-      <div class="pastlist">${items.filter(it => shared.items[it.id]?.s === "done").map(it => `<div class="pastit"><div class="pastt"><span class="ic">${it.icon || ""}</span>${esc(it.title)}</div><div class="phbox" data-phkey="${it.id}"></div></div>`).join("") || `<div class="empty">לא סומן כלום ביום הזה</div>`}</div>
-      <div class="phbox" data-phkey="${selDay}" data-onlyif="1" data-title="📸 עוד תמונות מהיום"></div>
+      <button class="btn gold phimport" data-phimport="1" style="width:100%;justify-content:center;margin-top:10px">📥 לייבא תמונות מהטיול</button>
+      <div class="phbox tray" data-phkey="${selDay}" data-drop="${selDay}" data-tray="1"></div>
+      <div class="pastlist">${items.filter(it => shared.items[it.id]?.s === "done").map(it => `<div class="pastit" data-drop="${it.id}"><div class="pastt"><span class="ic">${it.icon || ""}</span>${esc(it.title)}</div><div class="phbox" data-phkey="${it.id}"></div></div>`).join("") || `<div class="empty">לא סומן כלום ביום הזה</div>`}</div>
       <div class="muted" style="font-size:11px;margin-top:8px">התמונות נשמרות רק בטלפון הזה</div>
     </div>
 ` : `
