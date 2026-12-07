@@ -335,8 +335,7 @@ ${selDay < todayIdx() ? `
       <div style="margin-top:6px">${items.map(it => itemHTML(it, { day: selDay })).join("") || `<div class="empty">אין כלום ביום הזה – יום חופשי! 🎉</div>`}</div>
     </div>
 `}
-    ${selDay < todayIdx() ? "" : `<h3>⭐ מקומות ששווה לראות</h3>
-    <div class="card">${worth.map(it => itemHTML(it, { worth: true })).join("") || `<div class="empty">הרשימה ריקה</div>`}</div>`}`;
+`;
   const sel = $(".dchip.sel"), bar = sel && sel.parentElement;
   /* ממרכזים רק את שורת הימים לרוחב – בלי להקפיץ את הדף למעלה */
   if (bar) bar.scrollLeft = sel.offsetLeft - (bar.clientWidth - sel.offsetWidth) / 2;
@@ -461,7 +460,7 @@ $("#v-trip").addEventListener("click", e => {
     const id = ds.skip, prev = { ...(shared.items[id] || {}) };
     t.closest(".item").classList.add("leaving");
     setTimeout(() => { setItem(id, { s: "skip" }); renderTrip(); }, 300);
-    toast(`"${byId[id].title}" עבר ל"שווה לראות"`, () => { shared.items[id] = prev; saveShared(); renderTrip(); });
+    toast(`"${byId[id].title}" הוסר מהיום`, () => { shared.items[id] = prev; saveShared(); renderTrip(); });
   } else if (ds.move) {
     const it = byId[ds.move];
     const note = closedNote(it.id);
