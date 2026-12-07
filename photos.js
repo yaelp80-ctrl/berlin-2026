@@ -42,8 +42,8 @@
     for (const el of slots) {
       const k = await findKey(el.dataset.ph1, all);
       const b = k && await get(k);
-      if (b) { const u = URL.createObjectURL(b); urls.push(u); el.style.backgroundImage = `url('${u}')`; el.classList.add("has"); el.dataset.k = k; el.textContent = ""; }
-      else { el.style.backgroundImage = ""; el.classList.remove("has"); delete el.dataset.k; el.textContent = "📷"; }
+      if (b) { const u = URL.createObjectURL(b); urls.push(u); el.innerHTML = `<img src="${u}" alt="">`; el.classList.add("has"); el.dataset.k = k; }
+      else { el.classList.remove("has"); delete el.dataset.k; el.textContent = "📷 להוסיף תמונה"; }
     }
   }
 
@@ -84,8 +84,9 @@
   });
 
   const css = document.createElement("style");
-  css.textContent = `.ph1{flex:0 0 52px;width:52px;height:52px;border-radius:12px;border:1.5px dashed #fff5;background:transparent center/cover no-repeat;color:inherit;font-size:20px;padding:0;cursor:pointer;opacity:.75}
-.ph1.has{border:0;opacity:1;box-shadow:0 2px 8px #0005}
+  css.textContent = `.ph1{display:block;width:100%;margin-top:10px;padding:10px;border-radius:14px;border:1.5px dashed #fff4;background:transparent;color:inherit;font-size:13px;cursor:pointer;opacity:.7}
+.ph1.has{padding:0;border:0;opacity:1;overflow:hidden;box-shadow:0 4px 14px #0006}
+.ph1 img{display:block;width:100%;max-height:320px;object-fit:cover}
 #phview{position:fixed;inset:0;z-index:60;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;padding:10px}
 #phview.on{display:flex}
 #phview img{max-width:100%;max-height:calc(100% - 90px);object-fit:contain}

@@ -324,7 +324,7 @@ ${isPast(selDay) ? `
     <div class="card">
       <div class="dayhead"><div><div class="muted">${d.name} · ${fmtDate(d.date)}</div><h2>${esc(d.title)}</h2></div>${ART[d.art] || ""}</div>
       <h3 style="margin:12px 0 4px">✓ מה עשינו</h3>
-      <div class="pastlist">${items.filter(it => shared.items[it.id]?.s === "done").map(it => `<div class="pastit"><button class="ph1" data-ph1="${it.id}" aria-label="תמונה">📷</button><span class="ic">${it.icon || ""}</span>${esc(it.title)}</div>`).join("") || `<div class="empty">לא סומן כלום ביום הזה</div>`}</div>
+      <div class="pastlist">${items.filter(it => shared.items[it.id]?.s === "done").map(it => `<div class="pastit"><div class="pastt"><span class="ic">${it.icon || ""}</span>${esc(it.title)}</div>${T.recap?.[it.id] ? `<div class="pastd">${esc(T.recap[it.id])}</div>` : ""}<button class="ph1" data-ph1="${it.id}">📷 להוסיף תמונה</button></div>`).join("") || `<div class="empty">לא סומן כלום ביום הזה</div>`}</div>
     </div>
 ` : `
     <div class="card">
