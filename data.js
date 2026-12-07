@@ -160,13 +160,14 @@ window.TRIP = {
       ]
     },
     {
-      date: "2026-12-09", name: "יום רביעי", title: "חוזרים הביתה", art: "suitcase", transport: "ABC",
-      transportNote: "כרטיס ABC בודד לשדה התעופה",
+      date: "2026-12-09", name: "יום רביעי", title: "חוזרים הביתה", art: "suitcase", transport: "AB",
+      transportNote: "🚕 מונית מוזמנת לשדה – לא צריך כרטיס רכבת",
       items: [
         { id: "d8-checkout", title: "צ'ק-אאוט מהמלון", icon: "🧳" },
-        { id: "d8-train", title: "יוצאים לשדה ברכבת", time: "10:50", hard: true, icon: "🚆",
-          notes: ["שתי רכבות – שעה", "דרך Hauptbahnhof או Ostkreuz"] },
-        { id: "d8-airport", title: "מגיעים לשדה", time: "11:50", hard: true, icon: "🛫", maps: "BER Airport Terminal 1" },
+        { id: "d8-train", title: "🚕 מונית לשדה התעופה (Booking.com)", time: "11:00", hard: true, icon: "🚕",
+          notes: ["איסוף מהכניסה למלון Dorint ב-11:00 – להיות למטה עם המזוודות כמה דקות לפני", "כשעתיים לפני (בערך 9:00) יגיעו ב-SMS ובמייל פרטי הנהג/החברה", "שולם מראש: 173.82 ₪ · מספר ההזמנה במייל מ-Booking.com", "שירות לקוחות Booking.com Taxi: ‎+44 191 743 1903"],
+          call: "+441917431903" },
+        { id: "d8-airport", title: "מגיעים לשדה", time: "11:45", hard: true, icon: "🛫", maps: "BER Airport Terminal 1" },
         { id: "d8-flight", title: "טיסה חזור BZ271", time: "14:50", hard: true, icon: "✈️",
           notes: ["טרמינל 1", "נחיתה בנתב\"ג 20:10", "🆘 קו חירום של Max Travel: ⁦055-3321695⁩ – רק ביום הטיסה בין 1:00 ל-6:00 בבוקר (שעון ישראל)"], call: "+972553321695", flight: "back", ticket: "flightBack" }
       ]
