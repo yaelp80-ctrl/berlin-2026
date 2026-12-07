@@ -322,10 +322,7 @@ ${selDay < todayIdx() ? `
     <div class="card">
       <div class="dayhead"><div><div class="muted">${d.name} · ${fmtDate(d.date)}</div><h2>${esc(d.title)}</h2></div>${ART[d.art] || ""}</div>
       <h3 style="margin:12px 0 4px">✓ מה עשינו</h3>
-      <button class="btn gold phimport" data-phimport="1" style="width:100%;justify-content:center;margin-top:10px">📥 לייבא תמונות מהטיול</button>
-      <div class="phbox tray" data-phkey="${selDay}" data-drop="${selDay}" data-tray="1"></div>
-      <div class="pastlist">${items.filter(it => shared.items[it.id]?.s === "done").map(it => `<div class="pastit" data-drop="${it.id}"><div class="pastt"><span class="ic">${it.icon || ""}</span>${esc(it.title)}</div><div class="phbox" data-phkey="${it.id}"></div></div>`).join("") || `<div class="empty">לא סומן כלום ביום הזה</div>`}</div>
-      <div class="muted" style="font-size:11px;margin-top:8px">התמונות נשמרות רק בטלפון הזה</div>
+      <div class="pastlist">${items.filter(it => shared.items[it.id]?.s === "done").map(it => `<div class="pastit"><span class="ic">${it.icon || ""}</span>${esc(it.title)}</div>`).join("") || `<div class="empty">לא סומן כלום ביום הזה</div>`}</div>
     </div>
 ` : `
     <div class="card">
@@ -338,13 +335,12 @@ ${selDay < todayIdx() ? `
       <div style="margin-top:6px">${items.map(it => itemHTML(it, { day: selDay })).join("") || `<div class="empty">אין כלום ביום הזה – יום חופשי! 🎉</div>`}</div>
     </div>
 `}
-    <h3>⭐ מקומות ששווה לראות</h3>
-    <div class="card">${worth.map(it => itemHTML(it, { worth: true })).join("") || `<div class="empty">הרשימה ריקה</div>`}</div>`;
+    ${selDay < todayIdx() ? "" : `<h3>⭐ מקומות ששווה לראות</h3>
+    <div class="card">${worth.map(it => itemHTML(it, { worth: true })).join("") || `<div class="empty">הרשימה ריקה</div>`}</div>`}`;
   const sel = $(".dchip.sel"), bar = sel && sel.parentElement;
   /* ממרכזים רק את שורת הימים לרוחב – בלי להקפיץ את הדף למעלה */
   if (bar) bar.scrollLeft = sel.offsetLeft - (bar.clientWidth - sel.offsetWidth) / 2;
   window.TICKETS && window.TICKETS.heroFlights();
-  window.PHOTOS && window.PHOTOS.mount();
 }
 
 /* ---------- רשימות אריזה (אישיות) ---------- */
