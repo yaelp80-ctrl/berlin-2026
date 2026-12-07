@@ -13,6 +13,7 @@ window.TRIP = {
     garden: { title: "Christmas Garden", icon: "✨", note: "הכרטיס של נועם · יעל נכנסת חינם כמלווה" },
     show: { title: "Blinded by Delight", icon: "🎭", note: "2 כרטיסים בקובץ אחד" },
     graffiti: { title: "סדנת גרפיטי", icon: "🖌️", note: "אין כרטיס – האישור במייל. המדריך: דוד (+49 152 0800 7769). שאלות מראש: Sylvain (+49 177 6277221)", whatsapp: "4915208007769", waName: "דוד" },
+    train: { title: "רכבת לפארק המים – Brandenburg-Berlin-Ticket", icon: "🚆", note: "כרטיס אחד לשניכם · 8.12 מ-9:00 עד 3:00 בלילה · להראות יחד עם הדרכון של יעל" },
     flightBack: { title: "טיסה חזור BZ271", icon: "✈️", flight: "back", note: "כרטיס לכל אחד מכם" }
   },
   flights: {
@@ -149,10 +150,12 @@ window.TRIP = {
     },
     {
       date: "2026-12-08", name: "יום שלישי", title: "פארק מים טרופי", art: "palm", transport: "RE2",
-      transportNote: "Brandenburg-Berlin-Ticket – 36.50 € לשניכם יחד, הלוך-חזור, כולל S-Bahn · בימי חול תקף רק מ-9:00",
+      transportNote: "✅ Brandenburg-Berlin-Ticket קנוי – לשניכם, הלוך-חזור, כולל S-Bahn · תקף מ-9:00 עד 3:00 בלילה",
       tips: ["אסור להכניס אוכל מבחוץ – להכין כריך לרכבת", "לא לשכוח בגדי ים!"],
       items: [
-        { id: "d7-train", title: "רכבת RE2 לפארק", icon: "🚆", notes: ["כרטיס: Brandenburg-Berlin-Ticket ב-DB Navigator – 36.50 € לעד 5 אנשים, כל היום", "תקף רק מ-9:00 – לא לעלות על רכבת לפני!", "עד 12.12 ה-RE2 לא עובר ב-Hauptbahnhof – עולים ב-Ostkreuz", "יורדים ב-Brand Tropical Islands ומשם שאטל חינם (פעם בשעה)"], book: "https://www.bahn.de", bookLabel: "🎟️ DB / bahn.de" },
+        { id: "d7-train", title: "רכבת לפארק המים", time: "9:11", hard: true, icon: "🚆",
+          notes: ["✅ כרטיס קנוי: Brandenburg-Berlin-Ticket, מחלקה 2 – יעל + נועם · 36.50 €", "9:11 – S7 מ-Zoologischer Garten (S) → החלפה ל-RE2 → 10:17 Brand Tropical Islands", "משם שאטל חינם לכניסה (פעם בשעה)", "הכרטיס תקף מ-9:00 עד 3:00 בלילה – חוזרים מתי שרוצים, בכל רכבת אזורית/S-Bahn", "⚠️ בביקורת: הכרטיס + הדרכון של יעל (על שמה)", "הכרטיס המקורי נמצא ב-DB Navigator ← Journeys"],
+          maps: "Berlin Zoologischer Garten", ticket: "train" },
         { id: "d7-park", title: "Tropical Islands", icon: "🌴",
           notes: ["פתוח 8:00–23:30", "לקנות באתר כרטיס Reduce – מלווה חינם", "יש צמיד פטור מתור", "השכרת מגבות במקום"],
           maps: "Tropical Islands Krausnick", book: "https://www.tropical-islands.de", bookLabel: "🎟️ לקנות כרטיס" },
