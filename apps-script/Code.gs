@@ -2,7 +2,12 @@
  * ברלין 2026 – שרת הסנכרון
  * מדביקים בגיליון Google:  הרחבות ← Apps Script, ואז פורסים כ"אפליקציית אינטרנט".
  * הגיליון שומר את כל הסימונים המשותפים (ראינו / X / הזזה בין ימים).
+ * תמונות: נשמרות בגוגל דרייב בתיקייה Claude/ברלין 2026 – תמונות, ונראות רק עם הקוד המשפחתי.
  */
+
+/** הקוד המשפחתי לתמונות. בגיטהאב (ציבורי) הוא לא כתוב – רק בעותק שבעורך של Apps Script */
+const FAMILY_CODE = 'CHANGE_ME';
+const PHOTO_FOLDER = 'ברלין 2026 – תמונות';
 
 const SHEET = 'sync';
 
@@ -32,7 +37,7 @@ function sheet_() {
 function readAll_() {
   const rows = sheet_().getDataRange().getValues().slice(1);
   const out = {};
-  rows.forEach(r => { if (r[0]) out[r[0]] = { v: JSON.parse(r[1] || 'null'), t: Number(r[2]) || 0 }; });
+  rows.forEach(r => { if (r[0] && String(r[0]).indexOf('photo:') !== 0) out[r[0]] = { v: JSON.parse(r[1] || 'null'), t: Number(r[2]) || 0 }; });
   return out;
 }
 
@@ -44,6 +49,7 @@ function json_(o) {
 function doGet(e) {
   const p = (e && e.parameter) || {};
   if (p.action === 'flight') return json_(flight_(p.code));
+  if (p.action === 'photos') return json_(listPhotos_(p.key));
   return json_({ ok: true, data: readAll_(), now: Date.now() });
 }
 
@@ -53,6 +59,8 @@ function doPost(e) {
   lock.waitLock(20000);
   try {
     const body = JSON.parse(e.postData.contents || '{}');
+    if (body.action === 'photo') return json_(savePhoto_(body));
+    if (body.action === 'photodel') return json_(delPhoto_(body));
     const changes = body.changes || {};
     const sh = sheet_();
     const values = sh.getDataRange().getValues();
@@ -119,4 +127,57 @@ function flight_(code) {
   } catch (err) {
     return { ok: false, error: String(err) };
   }
+}
+
+/* ---------- תמונות ---------- */
+function okKey_(k) { return String(k || '').trim().toLowerCase() === FAMILY_CODE.toLowerCase(); }
+
+/** התיקייה Claude/ברלין 2026 – תמונות בדרייב (נוצרת בפעם הראשונה) */
+function photoFolder_() {
+  const props = PropertiesService.getScriptProperties();
+  const id = props.getProperty('PHOTO_FOLDER_ID');
+  if (id) { try { return DriveApp.getFolderById(id); } catch (e) {} }
+  const roots = DriveApp.getRootFolder().getFoldersByName('Claude');
+  const claude = roots.hasNext() ? roots.next() : DriveApp.getRootFolder().createFolder('Claude');
+  const subs = claude.getFoldersByName(PHOTO_FOLDER);
+  const f = subs.hasNext() ? subs.next() : claude.createFolder(PHOTO_FOLDER);
+  props.setProperty('PHOTO_FOLDER_ID', f.getId());
+  return f;
+}
+
+/** {key, item, at, name, data(base64 jpeg)} → נשמר בדרייב + שורה בגיליון */
+function savePhoto_(b) {
+  if (!okKey_(b.key)) return { ok: false, error: 'code' };
+  const blob = Utilities.newBlob(Utilities.base64Decode(b.data), 'image/jpeg', (b.name || ('photo-' + Date.now())) + '.jpg');
+  const file = photoFolder_().createFile(blob);
+  file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  file.setDescription(b.item || '');
+  sheet_().appendRow(['photo:' + file.getId(), JSON.stringify({ item: b.item, at: b.at || Date.now() }), Date.now(), b.by || '', new Date()]);
+  return { ok: true, id: file.getId() };
+}
+
+function delPhoto_(b) {
+  if (!okKey_(b.key)) return { ok: false, error: 'code' };
+  const sh = sheet_(), values = sh.getDataRange().getValues();
+  for (let i = 1; i < values.length; i++) {
+    if (values[i][0] === 'photo:' + b.id) {
+      sh.getRange(i + 1, 2, 1, 3).setValues([['null', Date.now(), b.by || '']]);
+      try { DriveApp.getFileById(b.id).setTrashed(true); } catch (e) {}
+      return { ok: true };
+    }
+  }
+  return { ok: false, error: 'not found' };
+}
+
+function listPhotos_(key) {
+  if (!okKey_(key)) return { ok: false, error: 'code' };
+  const rows = sheet_().getDataRange().getValues().slice(1);
+  const photos = [];
+  rows.forEach(r => {
+    if (String(r[0]).indexOf('photo:') !== 0) return;
+    const v = JSON.parse(r[1] || 'null'); if (!v) return;
+    photos.push({ id: String(r[0]).slice(6), item: v.item, at: v.at });
+  });
+  photos.sort((a, b) => a.at - b.at);
+  return { ok: true, photos: photos };
 }
