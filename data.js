@@ -68,7 +68,7 @@ window.TRIP = {
   // סדר ידני של מקומות ביום (לפי אינדקס יום) – מה שלא ברשימה בא אחרי
   dayOrder: {
     1: ["d1-super", "d2-aquarium", "d2-anime", "d1-gate", "x-blockhouse", "d2-garden", "d2-train", "d2-galeria", "d1-alex"],
-    2: ["d3-dark", "d3-esg", "x-frisushi", "x-yamamoto", "d3-maclarens", "d3-darkstore", "m-raw", "d3-oldphoto"],
+    2: ["x-onstore", "d3-dark", "d3-esg", "x-frisushi", "x-yamamoto", "d3-maclarens", "d3-darkstore", "m-raw", "d3-oldphoto"],
     4: ["d5-museum", "d5-spree", "d5-cowei", "d5-show", "d5-alex"],
     5: ["d6-graffiti", "d6-sushi", "x-computer", "d6-market", "x-ice-horstdohm"]
   },
