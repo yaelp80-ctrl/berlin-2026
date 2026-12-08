@@ -134,6 +134,17 @@ function flight_(code) {
    נשמרות בגיליון נפרד "photos" באותו קובץ (בלי הרשאות נוספות): שורה לתמונה, והתמונה עצמה
    (JPEG ב-base64) מחולקת לכמה תאים של עד 45,000 תווים. רואים רק עם הקוד המשפחתי. */
 const PHOTOS = 'photos', CHUNK = 45000;
+/* כל חתיכה נשמרת עם # בהתחלה – אחרת חתיכה שמתחילה ב-= / + / - נהפכת בגיליון לנוסחה ונהרסת */
+const toChunks_ = data => { const parts = []; for (let i = 0; i < data.length; i += CHUNK) parts.push('#' + data.slice(i, i + CHUNK)); return parts; };
+/* קריאה: מורידים את ה-#. בשורות ישנות בלי #, תא שנהפך לנוסחה – לוקחים את טקסט הנוסחה */
+function readChunks_(range) {
+  const vals = range.getValues()[0], fs = range.getFormulas()[0];
+  return vals.map((v, i) => {
+    const f = fs[i];
+    if (f) return /^=[+\-]/.test(f) ? f.slice(1) : f;
+    const s = String(v); return s.charAt(0) === '#' ? s.slice(1) : s;
+  }).join('');
+}
 function okKey_(k) { return String(k || '').trim().toLowerCase() === FAMILY_CODE.toLowerCase(); }
 
 function photoSheet_() {
@@ -151,7 +162,7 @@ function photoRow_(sh, id) {
 function savePhoto_(b) {
   if (!okKey_(b.key)) return { ok: false, error: 'code' };
   const data = String(b.data || ''); if (!data) return { ok: false, error: 'empty' };
-  const parts = []; for (let i = 0; i < data.length; i += CHUNK) parts.push(data.slice(i, i + CHUNK));
+  const parts = toChunks_(data);
   const id = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   photoSheet_().appendRow([id, b.item || '', Number(b.at) || Date.now(), b.by || '', '', parts.length].concat(parts));
   return { ok: true, id: id };
@@ -182,7 +193,7 @@ function getPhoto_(key, id) {
   if (!row) return { ok: false, error: 'not found' };
   const n = Number(sh.getRange(row, 6).getValue()) || 0;
   if (!n) return { ok: false, error: 'deleted' };
-  return { ok: true, data: sh.getRange(row, 7, 1, n).getValues()[0].join('') };
+  return { ok: true, data: readChunks_(sh.getRange(row, 7, 1, n)) };
 }
 
 /** {key, id, data} – מחליף את התמונה באותה שורה (למשל גרסה מוקטנת), בלי לשנות סדר ושיוך */
@@ -191,7 +202,7 @@ function replacePhoto_(b) {
   const sh = photoSheet_(), row = photoRow_(sh, String(b.id || ''));
   if (!row) return { ok: false, error: 'not found' };
   const data = String(b.data || ''); if (!data) return { ok: false, error: 'empty' };
-  const parts = []; for (let i = 0; i < data.length; i += CHUNK) parts.push(data.slice(i, i + CHUNK));
+  const parts = toChunks_(data);
   const old = Number(sh.getRange(row, 6).getValue()) || 0;
   if (old) sh.getRange(row, 7, 1, old).clearContent();
   sh.getRange(row, 6).setValue(parts.length);
