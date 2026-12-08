@@ -126,7 +126,8 @@ const dayIndexToday = () => {
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Berlin" });
   return T.days.findIndex(d => d.date === today);
 };
-let selDay = Math.max(0, dayIndexToday());
+/* המשפחה (צופים) פותחת ביום הראשון של הטיול; יעל ונועם – ביום של היום */
+let selDay = isGuest() ? 0 : Math.max(0, dayIndexToday());
 
 /* זריחה ושקיעה (נוסחת NOAA מקוצרת) */
 function sunTimes(dateStr) {

@@ -61,6 +61,7 @@ function doPost(e) {
     const body = JSON.parse(e.postData.contents || '{}');
     if (body.action === 'photo') return json_(savePhoto_(body));
     if (body.action === 'photodel') return json_(delPhoto_(body));
+    if (body.action === 'photoreplace') return json_(replacePhoto_(body));
     const changes = body.changes || {};
     const sh = sheet_();
     const values = sh.getDataRange().getValues();
@@ -182,4 +183,18 @@ function getPhoto_(key, id) {
   const n = Number(sh.getRange(row, 6).getValue()) || 0;
   if (!n) return { ok: false, error: 'deleted' };
   return { ok: true, data: sh.getRange(row, 7, 1, n).getValues()[0].join('') };
+}
+
+/** {key, id, data} – מחליף את התמונה באותה שורה (למשל גרסה מוקטנת), בלי לשנות סדר ושיוך */
+function replacePhoto_(b) {
+  if (!okKey_(b.key)) return { ok: false, error: 'code' };
+  const sh = photoSheet_(), row = photoRow_(sh, String(b.id || ''));
+  if (!row) return { ok: false, error: 'not found' };
+  const data = String(b.data || ''); if (!data) return { ok: false, error: 'empty' };
+  const parts = []; for (let i = 0; i < data.length; i += CHUNK) parts.push(data.slice(i, i + CHUNK));
+  const old = Number(sh.getRange(row, 6).getValue()) || 0;
+  if (old) sh.getRange(row, 7, 1, old).clearContent();
+  sh.getRange(row, 6).setValue(parts.length);
+  sh.getRange(row, 7, 1, parts.length).setValues([parts]);
+  return { ok: true, chunks: parts.length };
 }
