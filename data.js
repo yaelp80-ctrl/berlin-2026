@@ -56,7 +56,6 @@ window.TRIP = {
     "d3-darkstore": "החנות הגותית Darkstore בפרידריכסהיין",
     "d3-oldphoto": "צילומים בסגנון של פעם",
     "d5-spree": "הליכה על גדות נהר השפרה",
-    "d5-alex": "שוק חג המולד באלכסנדרפלאץ",
     "d6-market": "שוק חג המולד ליד המלון, בכנסיית הזיכרון",
     "d5-museum": "מוזיאון הטבע עם שלד הדינוזאור הענק",
     "d5-show": "מופע הענק בפרידריכשטאדט-פאלאסט",
@@ -69,7 +68,7 @@ window.TRIP = {
   dayOrder: {
     1: ["d1-super", "d2-aquarium", "d2-anime", "d1-gate", "x-blockhouse", "d2-garden", "d2-train", "d2-galeria", "d1-alex"],
     2: ["x-onstore", "d3-dark", "d3-esg", "x-frisushi", "x-yamamoto", "d3-maclarens", "d3-darkstore", "m-raw", "d3-oldphoto"],
-    4: ["d5-museum", "d5-spree", "d5-cowei", "d5-show", "d5-alex"],
+    4: ["d5-museum", "d5-spree", "d5-cowei", "d5-show"],
     5: ["d6-graffiti", "d6-sushi", "x-computer", "d6-market", "x-ice-horstdohm"]
   },
   // ימים שסגרנו ידנית לעריכה (עד האינדקס הזה כולל) – 5 = שני 7.12
@@ -172,7 +171,6 @@ window.TRIP = {
         { id: "d5-museum", title: "מוזיאון הטבע Museum für Naturkunde", time: "11:40", hard: true, icon: "🦕",
           notes: ["לצאת מהמלון ב-9:45 (חצי שעה נסיעה)", "נכנסים רק עם כרטיס לחלון זמן – להזמין באתר לפני (הנחה עם WelcomeCard)", "פתוח מ-10:00 · בפתיחה פחות עמוס", "לצאת מהמוזיאון ב-13:10 – לכו ישר לאולם הדינוזאורים"], maps: "Museum für Naturkunde Berlin" },
         { id: "d5-spree", title: "הליכה על גדות נהר השפרה (Spree)", icon: "🌊" },
-        { id: "d5-alex", title: "שוק חג המולד באלכסנדרפלאץ", icon: "🎄", maps: "Weihnachtsmarkt Alexanderplatz" },
         { id: "d5-cowei", title: "מסעדת Cowei – אוכל יפני", time: "13:30", hard: true, icon: "🍜",
           notes: ["✅ שולחן שמור ל-13:15 – מגיעים ~13:30, כדאי להתקשר להודיע", "מהמוזיאון כ-20 דק' (הליכה או טראם – לפי גוגל מפות)", "ליד Hackescher Markt · פתוח 12:00–22:00", "לצאת מהמסעדה עד 14:40"], maps: "Cowei James-Simon-Park 152 Berlin",
           book: "https://www.cowei-berlin.de", call: "+493060051647" },
