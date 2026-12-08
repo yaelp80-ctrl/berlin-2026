@@ -289,7 +289,8 @@ function itemHTML(it, opts = {}) {
       ${hoursOf(it) ? `<div class="hrs">🕓 ${esc(hoursOf(it))}</div>` : ""}
       ${PL[it.id]?.bwc ? `<div class="bwc">🎫 WelcomeCard: ${esc(PL[it.id].bwc)}</div>` : ""}
       ${notesOf(it).length ? `<ul class="notes">${notesOf(it).map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}
-      <div class="acts">${acts}</div></div>
+      <div class="acts">${acts}</div>
+      ${!opts.worth && opts.day === todayIdx() ? `<div class="phs" data-ph1="${it.id}"></div>` : ""}</div>
     <div class="side">${locked ? "" : opts.worth ? `<button class="x" data-del="${it.id}" aria-label="למחוק מהרשימה">✕</button>` : `<button class="x" data-skip="${it.id}" aria-label="לא נספיק">✕</button>`}</div>
   </div>`;
 }
