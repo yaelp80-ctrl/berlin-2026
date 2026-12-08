@@ -44,7 +44,13 @@
     let c = null; try { c = await caches.open("berlin-cloudphotos"); } catch {}
     let res = c && await c.match(req);
     if (!res) {
-      const r = await fetch(`${window.SYNC_URL}?action=img&key=${encodeURIComponent(famKey())}&id=${encodeURIComponent(id)}`, { cache: "no-store" }).then(r => r.json()).catch(() => null);
+      /* עד 3 ניסיונות – השרת לפעמים עמוס */
+      let r = null;
+      for (let i = 0; i < 3 && !(r && r.ok); i++) {
+        if (i) await new Promise(ok => setTimeout(ok, 1500 * i));
+        r = await fetch(`${window.SYNC_URL}?action=img&key=${encodeURIComponent(famKey())}&id=${encodeURIComponent(id)}`, { cache: "no-store" }).then(r => r.json()).catch(() => null);
+        if (r && !r.ok && r.error !== "code") break;
+      }
       if (!r || !r.ok) return "";
       const bin = atob(r.data), arr = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
       res = new Response(new Blob([arr], { type: "image/jpeg" }));
@@ -87,6 +93,23 @@
     await loadCloud(true); mount();
   }
 
+  /* טעינה בתור: רק תמונות שקרובות למסך, ולא יותר מ-3 בבת אחת (אחרת השרת לא עומד בזה ויוצאים מלבנים ריקים) */
+  const queue = [], busy = { n: 0 };
+  function pump() {
+    while (busy.n < 3 && queue.length) {
+      const img = queue.shift(); if (!img.isConnected || img.src) continue;
+      busy.n++; img.closest(".phi")?.classList.add("loading");
+      cloudUrl(img.dataset.cid).then(u => {
+        img.closest(".phi")?.classList.remove("loading");
+        if (u) img.src = u; else img.closest(".phi")?.classList.add("failed");
+      }).finally(() => { busy.n--; pump(); });
+    }
+  }
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; io.unobserve(e.target);
+    if (!queue.includes(e.target)) { queue.push(e.target); pump(); }
+  }), { rootMargin: "600px 0px" });
+
   const urls = [];
   async function mount() {
     const boxes = [...document.querySelectorAll(".phs[data-ph1]")]; if (!boxes.length) return;
@@ -103,7 +126,7 @@
         ${canEdit() ? `<button class="phadd" data-phadd="${id}">📷 ${tiles.length ? "להוסיף עוד תמונות" : "להוסיף תמונות"}</button>` : ""}`;
     }
     /* טוענים את תמונות השרת (אחת אחרי השנייה, מהשמורות בטלפון קודם) */
-    for (const img of document.querySelectorAll("img[data-cid]:not([src])")) cloudUrl(img.dataset.cid).then(u => { if (u) img.src = u; });
+    document.querySelectorAll("img[data-cid]:not([src])").forEach(img => io.observe(img));
     /* שורת מצב מעל הרשימה: קוד משפחתי / העלאה */
     const bar = $("#phbar"); if (!bar) return;
     if (!window.SYNC_URL) { bar.innerHTML = ""; return; }
@@ -148,7 +171,8 @@
       localStorage.setItem("berlin.famkey", c.trim()); cloudBad = false; await loadCloud(true);
       toast(cloudBad ? "הקוד לא נכון 🙈" : "הקוד נשמר ✓"); return mount();
     }
-    const c = e.target.closest("[data-phc]"); if (c) return show(null, c.dataset.phc);
+    const c = e.target.closest("[data-phc]");
+    if (c) { if (c.classList.contains("failed")) { c.classList.remove("failed"); const im = c.querySelector("img"); queue.push(im); pump(); return; } return show(null, c.dataset.phc); }
     const t = e.target.closest("[data-phk]"); if (t) return show(t.dataset.phk);
     if (e.target.closest("[data-phclose]") || e.target.id === "phview") return close();
     const d = e.target.closest("[data-phdel]");
@@ -168,6 +192,9 @@
   css.textContent = `.phgrid{display:grid;gap:6px;margin-top:10px;grid-template-columns:1fr 1fr}
 .phgrid .phi:first-child{grid-column:1 / -1}
 .phgrid.n1 .phi img{max-height:340px}
+.phi.loading{animation:phpulse 1.2s ease-in-out infinite}
+@keyframes phpulse{50%{opacity:.5}}
+.phi.failed::after{content:"↻ לחצי לנסות שוב";display:block;padding:40px 0;font-size:12px;opacity:.7}
 .phi.local{outline:2px dashed #FFD36E99;outline-offset:-2px}
 .phi{padding:0;border:0;border-radius:14px;overflow:hidden;background:#0003;cursor:pointer;box-shadow:0 3px 10px #0005}
 .phi img{display:block;width:100%;height:100%;max-height:300px;aspect-ratio:4/3;object-fit:cover}
