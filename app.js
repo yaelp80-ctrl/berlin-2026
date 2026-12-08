@@ -320,7 +320,7 @@ function renderTrip() {
   // מה שסומן ✓ יורד לסוף הרשימה
   const worth = allItems.filter(it => !it.xmas && placeOf(it) === null)
     .sort((a, b) => (shared.items[a.id]?.s === "done") - (shared.items[b.id]?.s === "done"));
-  $("#v-trip").innerHTML = heroHTML() + `
+  $("#v-trip").innerHTML = `<div id="flightbox"></div>` + `
     <div class="days">${T.days.map((x, i) => `<button class="dchip ${i === selDay ? "sel" : ""} ${i === di ? "today" : ""}" data-day="${i}"><small>${x.name.replace("יום ", "")}</small><b>${fmtDate(x.date)}</b></button>`).join("")}</div>
 ${isPast(selDay) ? `
     <div class="card">
@@ -345,7 +345,12 @@ ${isPast(selDay) ? `
   if (bar) bar.scrollLeft = sel.offsetLeft - (bar.clientWidth - sel.offsetWidth) / 2;
   window.TICKETS && window.TICKETS.heroFlights();
   window.PHOTOS && window.PHOTOS.mount();
+  /* אנימציה קלה כשעוברים יום – הכרטיס נכנס מהכיוון של היום החדש */
+  const dc = $("#v-trip .days")?.nextElementSibling;
+  if (dc && lastDay != null && lastDay !== selDay) dc.classList.add(selDay > lastDay ? "in-next" : "in-prev");
+  lastDay = selDay;
 }
+let lastDay = null;
 
 /* ---------- רשימות אריזה (אישיות) ---------- */
 function packKey(kind) { return `berlin.pack.${user}.${kind}`; }
