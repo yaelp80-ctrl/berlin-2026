@@ -504,6 +504,27 @@ function renderAll() {
 
 const getDoc = k => shared.docs[k]?.v;
 const setDoc = (k, v) => { if (isGuest()) return; shared.docs[k] = { v, t: Date.now() }; saveShared(); pending["doc:" + k] = shared.docs[k].t; LS.set("berlin.pending", pending); syncSoon(); };
+/* ---------- החלקה ימינה/שמאלה במסך הטיול מעבירה יום ----------
+   בעברית היום הבא נמצא משמאל, אז אצבע שזזה ימינה = היום הבא */
+(() => {
+  let sx = 0, sy = 0, ok = false;
+  const trip = $("#v-trip");
+  trip.addEventListener("touchstart", e => {
+    const t = e.touches[0]; sx = t.clientX; sy = t.clientY;
+    ok = e.touches.length === 1 && !e.target.closest(".days, .phgrid, [data-edit], input, textarea")
+      && !$("#sheet.on") && !$("#phview.on");
+  }, { passive: true });
+  trip.addEventListener("touchend", e => {
+    if (!ok) return; ok = false;
+    const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.8) return;
+    const to = selDay + (dx > 0 ? 1 : -1);
+    if (to < 0 || to >= T.days.length) return;
+    selDay = to; renderTrip();
+    const bar = $(".days"); if (bar && bar.getBoundingClientRect().top < 0) bar.scrollIntoView({ block: "start" });
+  }, { passive: true });
+})();
+
 /* ---------- עריכת טקסטים בימים שעברו (כש-T.editTexts פעיל) ---------- */
 document.addEventListener("focusout", e => {
   const el = e.target.closest?.("[data-edit]"); if (!el) return;
