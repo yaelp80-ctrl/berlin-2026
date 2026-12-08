@@ -71,6 +71,8 @@ window.TRIP = {
     4: ["d5-museum", "d5-spree", "d5-cowei", "d5-show"],
     5: ["d6-graffiti", "d6-sushi", "x-computer", "d6-market", "x-ice-horstdohm"]
   },
+  // מצב עריכת טקסטים בימים שעברו – פתוח זמנית לבקשת יעל
+  editTexts: true,
   // ימים שסגרנו ידנית לעריכה (עד האינדקס הזה כולל) – 5 = שני 7.12
   closedThrough: 5,
   days: [

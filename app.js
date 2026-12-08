@@ -314,6 +314,7 @@ function heroHTML() {
 }
 
 function renderTrip() {
+  if (document.activeElement?.dataset?.edit) return; /* לא לרנדר באמצע הקלדה */
   const di = dayIndexToday(), d = T.days[selDay];
   const items = itemsForDay(selDay), done = items.filter(it => shared.items[it.id]?.s === "done").length;
   const sm = daySummary(d.date), sun = sunTimes(d.date);
@@ -325,8 +326,9 @@ function renderTrip() {
 ${isPast(selDay) ? `
     <div class="card">
       <div class="dayhead"><div><div class="muted">${d.name} · ${fmtDate(d.date)}</div><h2>${esc(d.title)}</h2></div>${ART[d.art] || ""}</div>
+      ${T.editTexts ? `<div class="tip">✏️ מצב עריכה: לוחצים על כותרת או על הסבר ומשנים. נשמר אוטומטית.</div>` : ""}
       <h3 style="margin:12px 0 4px">✓ מה עשינו</h3>
-      <div class="pastlist">${items.filter(it => shared.items[it.id]?.s === "done").map(it => `<div class="pastit"><div class="pastt"><span class="ic">${it.icon || ""}</span>${esc(it.title)}</div>${T.recap?.[it.id] ? `<div class="pastd">${esc(T.recap[it.id])}</div>` : ""}<button class="ph1" data-ph1="${it.id}">📷 להוסיף תמונה</button></div>`).join("") || `<div class="empty">לא סומן כלום ביום הזה</div>`}</div>
+      <div class="pastlist">${items.filter(it => shared.items[it.id]?.s === "done").map(it => `<div class="pastit"><div class="pastt"><span class="ic">${it.icon || ""}</span><span ${T.editTexts ? `contenteditable="true" data-edit="tt" data-id="${it.id}"` : ""}>${esc(shared.items[it.id]?.tt ?? it.title)}</span></div>${(shared.items[it.id]?.tr ?? T.recap?.[it.id]) || T.editTexts ? `<div class="pastd" ${T.editTexts ? `contenteditable="true" data-edit="tr" data-id="${it.id}"` : ""}>${esc(shared.items[it.id]?.tr ?? T.recap?.[it.id] ?? "")}</div>` : ""}<button class="ph1" data-ph1="${it.id}">📷 להוסיף תמונה</button></div>`).join("") || `<div class="empty">לא סומן כלום ביום הזה</div>`}</div>
     </div>
 ` : `
     <div class="card">
@@ -504,6 +506,17 @@ function renderAll() {
 
 const getDoc = k => shared.docs[k]?.v;
 const setDoc = (k, v) => { if (isGuest()) return; shared.docs[k] = { v, t: Date.now() }; saveShared(); pending["doc:" + k] = shared.docs[k].t; LS.set("berlin.pending", pending); syncSoon(); };
+/* ---------- עריכת טקסטים בימים שעברו (כש-T.editTexts פעיל) ---------- */
+document.addEventListener("focusout", e => {
+  const el = e.target.closest?.("[data-edit]"); if (!el) return;
+  const id = el.dataset.id, f = el.dataset.edit, val = el.innerText.replace(/\s+/g, " ").trim();
+  const it = byId[id], orig = f === "tt" ? it.title : (T.recap?.[id] ?? "");
+  const cur = shared.items[id]?.[f] ?? orig;
+  if (val === cur) return;
+  setItem(id, { [f]: val === orig ? undefined : val }); toast("נשמר ✓");
+});
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.closest?.("[data-edit]")) { e.preventDefault(); e.target.blur(); } });
+
 window.APP = { refresh: () => renderTrip(), todayIdx: () => todayIdx(), days: () => T.days.length, schedule: id => { if (isGuest()) return guestToast(); const b = document.createElement("button"); b.dataset.move = id; document.querySelector("#v-trip").appendChild(b); b.click(); b.remove(); },
   sheet, closeSheet, toast: m => toast(m), getItem: id => shared.items[id], setItem, getDoc, setDoc, isGuest, guestToast };
 /* ---------- מסך פתיחה עם דגל ברלין ---------- */
