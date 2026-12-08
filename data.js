@@ -51,6 +51,8 @@ window.TRIP = {
     "x-upper": "ארוחת צהריים ב-Upper Grill",
     "x-schwarzenberg": "סמטת הגרפיטי Haus Schwarzenberg והחצרות של Hackesche Höfe",
     "x-illuseum": "מוזיאון האשליות – חדרים שמבלבלים את העיניים",
+    "d2-train": "נסענו ברכבת לאלכסנדרפלאץ",
+    "d2-galeria": "בכלבו GALERIA מצאנו את אמא של באנבאן!",
     "d3-darkstore": "החנות הגותית Darkstore בפרידריכסהיין",
     "d3-oldphoto": "צילומים בסגנון של פעם",
     "d5-spree": "הליכה על גדות נהר השפרה",
@@ -65,6 +67,7 @@ window.TRIP = {
   },
   // סדר ידני של מקומות ביום (לפי אינדקס יום) – מה שלא ברשימה בא אחרי
   dayOrder: {
+    1: ["d1-super", "d2-aquarium", "d2-anime", "d1-gate", "x-blockhouse", "d2-garden", "d2-train", "d2-galeria", "d1-alex"],
     2: ["d3-dark", "d3-esg", "x-frisushi", "x-yamamoto", "d3-maclarens", "d3-darkstore", "m-raw", "d3-oldphoto"],
     4: ["d5-museum", "d5-spree", "d5-cowei", "d5-show", "d5-alex"],
     5: ["d6-graffiti", "d6-sushi", "x-computer", "d6-market", "x-ice-horstdohm"]
@@ -79,7 +82,7 @@ window.TRIP = {
         { id: "d1-flight", title: "טיסה הלוך 6H255", time: "12:05", hard: true, icon: "✈️",
           notes: ["ישראייר, טרמינל 3", "🛄 דלפקים 201–208", "🚪 עלייה למטוס 11:15", "נחיתה 15:30", "♿ תעודת הנכה של נועם (פטור מתור) – להציג במסלול המהיר, בבידוק ובדלפק", "🧳 אחרי צ'ק־אין באתר: תג למזוודה בקיוסק של ישראייר ומסירה בדלפק המהיר (G West)"], flight: "out", ticket: "flightOut" },
         { id: "d1-hotel", title: "צ'ק-אין במלון Dorint", icon: "🏨", maps: "Dorint Kurfürstendamm Berlin Augsburger Str. 41" },
-        { id: "d1-alex", title: "שוק חג המולד באלכסנדרפלאץ", icon: "⛸️", slot: "אחה\"צ",
+        { id: "d1-alex", title: "שוק חג המולד באלכסנדרפלאץ", icon: "🎄", slot: "אחה\"צ",
           notes: ["25 דק' מהמלון", "🎅 סנטה עף במזחלת בשמיים כל יום ב-16:30, 18:30 ו-20:30 – מעל השוק הצמוד של העירייה האדומה (5 דק' הליכה)"], maps: "Weihnachtsmarkt Alexanderplatz Berlin" }
       ]
     },
@@ -97,6 +100,8 @@ window.TRIP = {
         { id: "d1-gate", title: "שער ברנדנבורג", icon: "🏛️", notes: ["כ-15 דק' ברכבת מהאקווריום/ביקיני (S-Bahn עד Brandenburger Tor)"], maps: "Brandenburger Tor Berlin" },
         { id: "x-katzen", title: "Katzentempel – קפה חתולים", icon: "🐈", notes: ["כ-10 דק' הליכה משער ברנדנבורג", "כדאי להזמין מקום מראש"], maps: "Katzentempel Berlin Mitte Friedrichstraße 153" },
         { id: "x-blockhouse", title: "ארוחת סטייקים ב-Block House", icon: "🥩", slot: "צהריים", notes: ["Friedrichstraße 100 – ליד קפה החתולים"], maps: "Block House Friedrichstraße 100 Berlin" },
+        { id: "d2-train", title: "נסיעה ברכבת לאלכסנדרפלאץ", icon: "🚆" },
+        { id: "d2-galeria", title: "חנות הכלבו GALERIA באלכסנדרפלאץ", icon: "🛍️", maps: "GALERIA Berlin Alexanderplatz" },
         { id: "d2-garden", title: "Christmas Garden – הגן הבוטני", time: "16:20", hard: true, icon: "✨",
           notes: ["כניסה בין 16:20 ל-16:40", "40 דק' נסיעה – לצאת ב-15:40", "יש כרטיס לנועם · יעל נכנסת חינם כמלווה"],
           maps: "Botanischer Garten Berlin Königin-Luise-Straße 6-8", ticket: "garden" },
