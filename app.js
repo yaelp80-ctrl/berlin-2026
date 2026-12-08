@@ -116,7 +116,9 @@ function todayIdx() {
   return i < 0 ? T.days.length : i;
 }
 const itemsForDay = di => allItems.filter(it => placeOf(it) === di)
-  .sort((a, b) => (a.home === di ? 0 : 1) - (b.home === di ? 0 : 1));
+  .sort((a, b) => rankIn(di, a) - rankIn(di, b));
+/* סדר ידני ליום (T.dayOrder), ואחריו – קודם מה שבמקור ביום ואז מה שהועבר אליו */
+function rankIn(di, it) { const o = T.dayOrder?.[di] || [], i = o.indexOf(it.id); return i >= 0 ? i : 1000 + (it.home === di ? 0 : 1); }
 
 /* ---------- זמן ---------- */
 const dayIndexToday = () => {

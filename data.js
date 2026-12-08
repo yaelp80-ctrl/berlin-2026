@@ -36,7 +36,7 @@ window.TRIP = {
     "d3-pride": "שוק חג המולד הלהט\"בי בשונברג – צבעוני ושמח",
     "d3-books": "חנות הספרים הלהט\"בית הוותיקה בברלין, ליד השוק",
     "d1-gate": "שער ברנדנבורג – הסמל המפורסם של ברלין",
-    "d1-alex": "שוק חג המולד הגדול באלכסנדרפלאץ, עם החלקה על הקרח",
+    "d1-alex": "שוק חג המולד הגדול באלכסנדרפלאץ, מתחת למגדל הטלוויזיה",
     "d2-garden": "מסלול אורות חג המולד בגן הבוטני בערב",
     "d2-aquarium": "האקווריום של ברלין – דגים, זוחלים ונחשים",
     "d2-anime": "חנויות האנימה בקניון ביקיני",
@@ -51,13 +51,23 @@ window.TRIP = {
     "x-upper": "ארוחת צהריים ב-Upper Grill",
     "x-schwarzenberg": "סמטת הגרפיטי Haus Schwarzenberg והחצרות של Hackesche Höfe",
     "x-illuseum": "מוזיאון האשליות – חדרים שמבלבלים את העיניים",
-    "x-monster": "מבוך של מפלצות מכניות ענקיות",
+    "d3-darkstore": "החנות הגותית Darkstore בפרידריכסהיין",
+    "d3-oldphoto": "צילומים בסגנון של פעם",
+    "d5-spree": "הליכה על גדות נהר השפרה",
+    "d5-alex": "שוק חג המולד באלכסנדרפלאץ",
+    "d6-market": "שוק חג המולד ליד המלון, בכנסיית הזיכרון",
     "d5-museum": "מוזיאון הטבע עם שלד הדינוזאור הענק",
     "d5-show": "מופע הענק בפרידריכשטאדט-פאלאסט",
     "d6-graffiti": "סדנת גרפיטי פרטית – ציירנו בספריי בעצמנו",
     "d6-sushi": "ארוחת סטייקים ב-Block House",
     "x-computer": "מוזיאון משחקי המחשב – מהארקייד ועד היום",
     "x-ice-horstdohm": "החלקה בערב במגרש הענק עם מסלול 400 מ'"
+  },
+  // סדר ידני של מקומות ביום (לפי אינדקס יום) – מה שלא ברשימה בא אחרי
+  dayOrder: {
+    2: ["d3-dark", "d3-esg", "x-frisushi", "x-yamamoto", "d3-maclarens", "d3-darkstore", "m-raw", "d3-oldphoto"],
+    4: ["d5-museum", "d5-spree", "d5-cowei", "d5-show", "d5-alex"],
+    5: ["d6-graffiti", "d6-sushi", "x-computer", "d6-market", "x-ice-horstdohm"]
   },
   // ימים שסגרנו ידנית לעריכה (עד האינדקס הזה כולל) – 5 = שני 7.12
   closedThrough: 5,
@@ -69,7 +79,7 @@ window.TRIP = {
         { id: "d1-flight", title: "טיסה הלוך 6H255", time: "12:05", hard: true, icon: "✈️",
           notes: ["ישראייר, טרמינל 3", "🛄 דלפקים 201–208", "🚪 עלייה למטוס 11:15", "נחיתה 15:30", "♿ תעודת הנכה של נועם (פטור מתור) – להציג במסלול המהיר, בבידוק ובדלפק", "🧳 אחרי צ'ק־אין באתר: תג למזוודה בקיוסק של ישראייר ומסירה בדלפק המהיר (G West)"], flight: "out", ticket: "flightOut" },
         { id: "d1-hotel", title: "צ'ק-אין במלון Dorint", icon: "🏨", maps: "Dorint Kurfürstendamm Berlin Augsburger Str. 41" },
-        { id: "d1-alex", title: "שוק חג המולד באלכסנדרפלאץ + החלקה על הקרח", icon: "⛸️", slot: "אחה\"צ",
+        { id: "d1-alex", title: "שוק חג המולד באלכסנדרפלאץ", icon: "⛸️", slot: "אחה\"צ",
           notes: ["25 דק' מהמלון", "🎅 סנטה עף במזחלת בשמיים כל יום ב-16:30, 18:30 ו-20:30 – מעל השוק הצמוד של העירייה האדומה (5 דק' הליכה)"], maps: "Weihnachtsmarkt Alexanderplatz Berlin" }
       ]
     },
@@ -113,6 +123,8 @@ window.TRIP = {
         { id: "d3-maclarens", title: "MacLaren's Pub – הפאב של HIMYM", time: "18:00", hard: true, icon: "🍻",
           notes: ["✅ שולחן שמור ל-2 אנשים, 18:00–21:00 (ההזמנה מחייבת – אישור יגיע במייל/SMS)", "פתוח מ-18:00, סגור בשני", "כ-20 דק' נסיעה מ-Dark Matter (ליד Ostkreuz)"], maps: "MacLaren's Pub Boxhagener Straße 16 Berlin",
           book: "https://www.maclarens.de" },
+        { id: "d3-darkstore", title: "חנות גותית: Darkstore", icon: "🖤", notes: ["Boxhagener Str. 23"], maps: "Darkstore Boxhagener Str. 23 Berlin" },
+        { id: "d3-oldphoto", title: "צילומים בסגנון של פעם", icon: "📸" },
         { id: "d3-pride", title: "שוק חג המולד הלהט\"בי Regenbogen", icon: "🏳️‍🌈",
           notes: ["כ-35 דק' נסיעה מהפאב", "בנולנדורפפלאץ, מתחת לרכבת העילית (Christmas Avenue)"], maps: "Christmas Avenue Nollendorfplatz Berlin" },
         { id: "d3-books", title: "חנות הספרים Prinz Eisenherz", icon: "📚", notes: ["פתוחה עד 20:00", "ליד השוק"], maps: "Prinz Eisenherz Buchladen Berlin" },
@@ -154,6 +166,8 @@ window.TRIP = {
       items: [
         { id: "d5-museum", title: "מוזיאון הטבע Museum für Naturkunde", time: "11:40", hard: true, icon: "🦕",
           notes: ["לצאת מהמלון ב-9:45 (חצי שעה נסיעה)", "נכנסים רק עם כרטיס לחלון זמן – להזמין באתר לפני (הנחה עם WelcomeCard)", "פתוח מ-10:00 · בפתיחה פחות עמוס", "לצאת מהמוזיאון ב-13:10 – לכו ישר לאולם הדינוזאורים"], maps: "Museum für Naturkunde Berlin" },
+        { id: "d5-spree", title: "הליכה על גדות נהר השפרה (Spree)", icon: "🌊" },
+        { id: "d5-alex", title: "שוק חג המולד באלכסנדרפלאץ", icon: "🎄", maps: "Weihnachtsmarkt Alexanderplatz" },
         { id: "d5-cowei", title: "מסעדת Cowei – אוכל יפני", time: "13:30", hard: true, icon: "🍜",
           notes: ["✅ שולחן שמור ל-13:15 – מגיעים ~13:30, כדאי להתקשר להודיע", "מהמוזיאון כ-20 דק' (הליכה או טראם – לפי גוגל מפות)", "ליד Hackescher Markt · פתוח 12:00–22:00", "לצאת מהמסעדה עד 14:40"], maps: "Cowei James-Simon-Park 152 Berlin",
           book: "https://www.cowei-berlin.de", call: "+493060051647" },
@@ -173,6 +187,7 @@ window.TRIP = {
         { id: "x-computer", title: "מוזיאון משחקי המחשב", icon: "🕹️", slot: "אחרי האוכל",
           notes: ["Karl-Marx-Allee 93a · פתוח היום עד 20:00", "תחנה: U5 Weberwiese", "⚠️ מ-18:00 שיבושים ב-U5 בגלל הדלקת החנוכה בשער ברנדנבורג"],
           maps: "Computerspielemuseum Berlin" },
+        { id: "d6-market", title: "שוק חג המולד ליד המלון", icon: "🎄", maps: "Weihnachtsmarkt Gedächtniskirche Berlin" },
         { id: "x-ice-horstdohm", title: "החלקה על הקרח: Horst-Dohm-Eisstadion (עם מסלול 400 מ')", icon: "⛸️", time: "19:00",
           notes: ["היום (שני) פתוח רק בערב: 19:00–22:00 (לפי גוגל מפות)", "Fritz-Wildung-Str. 9, וילמרסדורף · רחבה ענקית + טבעת החלקה של 400 מ'", "🏨 מהמלון: כ-20 דק' – U3 מתחנת Augsburger Straße (ליד המלון) ישירות עד Heidelberger Platz (5 תחנות, כ-8 דק'), ומשם כ-10 דק' הליכה · במונית כ-10 דק'", "מאזור החנויות (Warschauer Str.): רכבת טבעת S41/S42 עד Heidelberger Platz + הליכה, כ-45 דק'", "כניסה כ-4 € / מוזל 2 € + השכרת מחליקיים · כדאי להביא מזומן", "לבוא קצת לפני 19:00 – לפעמים יש תור בקופה"],
           maps: "Horst-Dohm-Eisstadion Fritz-Wildung-Straße 9 Berlin" },
