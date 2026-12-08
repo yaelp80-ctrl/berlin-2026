@@ -35,7 +35,7 @@
   const famKey = () => localStorage.getItem("berlin.famkey") || "kay2026"; /* בלי בקשת קוד – כל מי שיש לו את הקישור רואה */
   /* המשתמש נשמר באפליקציה כ-JSON ("\"yael\""), אז קוראים אותו בזהירות */
   const me = () => { const v = localStorage.getItem("berlin.user") || ""; try { return JSON.parse(v) || ""; } catch { return v; } };
-  const canEdit = () => ["yael", "noam"].includes(me());
+  const canEdit = () => !/[?&]family\b/.test(location.search) && ["yael", "noam"].includes(me());
   /* תמונה מהשרת: נטענת פעם אחת ונשמרת בטלפון (Cache), כדי לא להוריד שוב */
   const cloudUrls = {};
   async function cloudUrl(id) {

@@ -10,8 +10,10 @@ const LS = {
 const BERLIN = { lat: 52.52, lng: 13.405 };
 
 /* ---------- משתמש ---------- */
-/* בלי בחירת משתמש: מי שלא נכנס בעבר כיעל/נועם הוא צופה (המשפחה) */
-let user = window.DEMO ? "yael" : LS.get("berlin.user", null) || "guest";
+/* בלי בחירת משתמש: מי שלא נכנס בעבר כיעל/נועם הוא צופה (המשפחה).
+   קישור עם ?family – תמיד צופה, גם בטלפון של יעל (לבדוק איך המשפחה רואה) */
+const FAMILY_LINK = /[?&]family\b/.test(location.search);
+let user = window.DEMO ? "yael" : FAMILY_LINK ? "guest" : LS.get("berlin.user", null) || "guest";
 const userName = u => u === "noam" ? "נועם" : u === "guest" ? "אורח" : "יעל";
 const isGuest = () => user === "guest";
 const guestToast = () => toast("👀 במצב אורח אפשר רק לצפות (ולשחק במשחק)");
