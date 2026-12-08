@@ -63,18 +63,23 @@
     let v = $("#phview"); if (!v) { v = document.createElement("div"); v.id = "phview"; document.body.appendChild(v); }
     v.innerHTML = `<img src="${u}" alt=""><div class="phbar"><button class="btn" data-phclose="1">✕ סגירה</button><button class="btn" data-phdel="${k}">🗑️ למחוק את התמונה</button></div>`;
     v.dataset.url = u; v.classList.add("on"); document.body.style.overflow = "hidden";
+    /* כפתור "חזור" של הטלפון יסגור את התמונה במקום לצאת מהאפליקציה */
+    if (!history.state?.phview) history.pushState({ phview: 1 }, "");
   }
+  /* סגירה מתוך האפליקציה – חוזרים צעד אחד בהיסטוריה, וזה סוגר דרך popstate */
+  function close() { if (history.state?.phview) history.back(); else hide(); }
+  addEventListener("popstate", () => { if ($("#phview.on")) hide(); });
   function hide() { const v = $("#phview"); if (!v) return; v.classList.remove("on"); document.body.style.overflow = "";
     if (v.dataset.url) URL.revokeObjectURL(v.dataset.url); }
 
   document.addEventListener("click", async e => {
     const a = e.target.closest("[data-phadd]"); if (a) return pick(a.dataset.phadd);
     const t = e.target.closest("[data-phk]"); if (t) return show(t.dataset.phk);
-    if (e.target.closest("[data-phclose]") || e.target.id === "phview") return hide();
+    if (e.target.closest("[data-phclose]") || e.target.id === "phview") return close();
     const d = e.target.closest("[data-phdel]");
     if (d) {
       if (!d.classList.contains("sure")) { d.classList.add("sure"); d.textContent = "🗑️ בטוח?"; return; }
-      await del(d.dataset.phdel); hide(); mount();
+      await del(d.dataset.phdel); close(); mount();
     }
   });
 
