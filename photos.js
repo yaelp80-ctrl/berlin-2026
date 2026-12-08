@@ -31,19 +31,83 @@
   /* כמה תמונות לכל מקום: מפתח "מזהה" (הראשונה מהגרסה הקודמת) או "מזהה:זמן" */
   const keysOf = (id, all) => all.filter(k => k === id || k.startsWith(id + ":")).sort((a, b) => (a === id ? -1 : b === id ? 1 : a < b ? -1 : 1));
 
+  /* ---------- שרת: תמונות בגוגל דרייב, רק עם הקוד המשפחתי ---------- */
+  const famKey = () => localStorage.getItem("berlin.famkey") || "";
+  const canEdit = () => ["yael", "noam"].includes(localStorage.getItem("berlin.user") || "");
+  /* תמונה מהשרת: נטענת פעם אחת ונשמרת בטלפון (Cache), כדי לא להוריד שוב */
+  const cloudUrls = {};
+  async function cloudUrl(id) {
+    if (cloudUrls[id]) return cloudUrls[id];
+    const req = new Request(location.origin + "/__cloudphoto/" + id);
+    let c = null; try { c = await caches.open("berlin-cloudphotos"); } catch {}
+    let res = c && await c.match(req);
+    if (!res) {
+      const r = await fetch(`${window.SYNC_URL}?action=img&key=${encodeURIComponent(famKey())}&id=${encodeURIComponent(id)}`, { cache: "no-store" }).then(r => r.json()).catch(() => null);
+      if (!r || !r.ok) return "";
+      const bin = atob(r.data), arr = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      res = new Response(new Blob([arr], { type: "image/jpeg" }));
+      if (c) await c.put(req, res.clone());
+    }
+    return (cloudUrls[id] = URL.createObjectURL(await res.blob()));
+  }
+  let cloud = null, cloudAt = 0, cloudBad = false;
+  async function loadCloud(force) {
+    if (!window.SYNC_URL || !famKey()) return null;
+    if (!force && cloud && Date.now() - cloudAt < 60000) return cloud;
+    try {
+      const r = await fetch(`${window.SYNC_URL}?action=photos&key=${encodeURIComponent(famKey())}&_=${Date.now()}${Math.random().toString(36).slice(2, 6)}`, { cache: "no-store" }).then(r => r.json());
+      if (r.ok) { cloud = r.photos; cloudAt = Date.now(); cloudBad = false; }
+      else if (r.error === "code") { cloudBad = true; cloud = null; }
+    } catch {}
+    return cloud;
+  }
+  const b64 = blob => new Promise(res => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(",")[1]); fr.readAsDataURL(blob); });
+  const post = body => fetch(window.SYNC_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) }).then(r => r.json());
+  const atOf = k => { const m = String(k).match(/:(\d+)/); return m ? +m[1] : 0; };
+
+  /* מעלה לשרת את כל התמונות שעדיין רק בטלפון */
+  let uploading = false;
+  async function uploadLocal() {
+    if (uploading || !famKey() || !canEdit()) return;
+    const all = (await keys()).map(String); if (!all.length) return;
+    uploading = true; let n = 0, fail = 0;
+    for (const k of all) {
+      toast(`מעלה תמונות לשרת… ${n + fail + 1}/${all.length}`);
+      try {
+        const b = await get(k); if (!b) { await del(k); continue; }
+        const item = k.split(":")[0];
+        const r = await post({ action: "photo", key: famKey(), item, at: atOf(k) || Date.now(), name: `${item}-${n + 1}`, by: localStorage.getItem("berlin.user") || "", data: await b64(b) });
+        if (r.ok) { await del(k); n++; } else { fail++; if (r.error === "code") break; }
+      } catch { fail++; }
+    }
+    uploading = false;
+    toast(fail ? `הועלו ${n} תמונות · ${fail} לא הצליחו – ננסה שוב אחר כך` : `☁️ כל ${n} התמונות הועלו לשרת`);
+    await loadCloud(true); mount();
+  }
+
   const urls = [];
   async function mount() {
     const boxes = [...document.querySelectorAll(".phs[data-ph1]")]; if (!boxes.length) return;
     urls.splice(0).forEach(u => URL.revokeObjectURL(u));
-    const all = (await keys()).map(String);
+    const all = (await keys()).map(String), cl = await loadCloud();
     for (const box of boxes) {
-      const id = box.dataset.ph1, ks = keysOf(id, all), tiles = [];
-      for (const k of ks) { const b = await get(k); if (!b) continue; const u = URL.createObjectURL(b); urls.push(u);
-        tiles.push(`<button class="phi" data-phk="${k}" data-id="${id}"><img src="${u}" alt=""></button>`); }
+      const id = box.dataset.ph1, tiles = [];
+      for (const p of (cl || []).filter(p => p.item === id))
+        tiles.push(`<button class="phi" data-phc="${p.id}"><img data-cid="${p.id}" alt=""></button>`);
+      for (const k of keysOf(id, all)) { const b = await get(k); if (!b) continue; const u = URL.createObjectURL(b); urls.push(u);
+        tiles.push(`<button class="phi local" data-phk="${k}"><img src="${u}" alt=""></button>`); }
       if (!box.isConnected) continue;
       box.innerHTML = `${tiles.length ? `<div class="phgrid n${Math.min(tiles.length, 3)}">${tiles.join("")}</div>` : ""}
-        <button class="phadd" data-phadd="${id}">📷 ${tiles.length ? "להוסיף עוד תמונות" : "להוסיף תמונות"}</button>`;
+        ${canEdit() ? `<button class="phadd" data-phadd="${id}">📷 ${tiles.length ? "להוסיף עוד תמונות" : "להוסיף תמונות"}</button>` : ""}`;
     }
+    /* טוענים את תמונות השרת (אחת אחרי השנייה, מהשמורות בטלפון קודם) */
+    for (const img of document.querySelectorAll("img[data-cid]:not([src])")) cloudUrl(img.dataset.cid).then(u => { if (u) img.src = u; });
+    /* שורת מצב מעל הרשימה: קוד משפחתי / העלאה */
+    const bar = $("#phbar"); if (!bar) return;
+    if (!window.SYNC_URL) { bar.innerHTML = ""; return; }
+    if (!famKey() || cloudBad) bar.innerHTML = `<button class="phadd" data-famkey="1">🔑 ${cloudBad ? "הקוד המשפחתי לא נכון – להקליד שוב" : "להקליד קוד משפחתי כדי לראות את התמונות"}</button>`;
+    else if (all.length && canEdit()) bar.innerHTML = `<button class="phadd" data-phup="1">☁️ להעלות לשרת ${all.length} תמונות מהטלפון</button>`;
+    else bar.innerHTML = "";
   }
 
   function pick(id) {
@@ -52,17 +116,19 @@
       const fs = [...inp.files]; if (!fs.length) return;
       try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch {}
       let n = 0; for (const f of fs) { await put(`${id}:${Date.now()}-${n++}`, await shrink(f)); }
-      toast(n === 1 ? "התמונה נשמרה 📸" : `${n} תמונות נשמרו 📸`); mount();
+      toast(n === 1 ? "התמונה נשמרה 📸" : `${n} תמונות נשמרו 📸`); await mount();
+      if (famKey() && !cloudBad) uploadLocal();
     };
     inp.click();
   }
 
-  async function show(k) {
-    const b = await get(k); if (!b) return;
-    const u = URL.createObjectURL(b);
+  async function show(k, cloudId) {
+    let src;
+    if (cloudId) { src = await cloudUrl(cloudId); if (!src) return; }
+    else { const b = await get(k); if (!b) return; src = URL.createObjectURL(b); }
     let v = $("#phview"); if (!v) { v = document.createElement("div"); v.id = "phview"; document.body.appendChild(v); }
-    v.innerHTML = `<img src="${u}" alt=""><div class="phbar"><button class="btn" data-phclose="1">✕ סגירה</button><button class="btn" data-phdel="${k}">🗑️ למחוק את התמונה</button></div>`;
-    v.dataset.url = u; v.classList.add("on"); document.body.style.overflow = "hidden";
+    v.innerHTML = `<img src="${src}" alt=""><div class="phbar"><button class="btn" data-phclose="1">✕ סגירה</button>${canEdit() ? `<button class="btn" data-phdel="${cloudId ? "c:" + cloudId : k}">🗑️ למחוק את התמונה</button>` : ""}</div>`;
+    v.dataset.url = cloudId ? "" : src; v.classList.add("on"); document.body.style.overflow = "hidden";
     /* כפתור "חזור" של הטלפון יסגור את התמונה במקום לצאת מהאפליקציה */
     if (!history.state?.phview) history.pushState({ phview: 1 }, "");
   }
@@ -74,12 +140,25 @@
 
   document.addEventListener("click", async e => {
     const a = e.target.closest("[data-phadd]"); if (a) return pick(a.dataset.phadd);
+    if (e.target.closest("[data-phup]")) return uploadLocal();
+    if (e.target.closest("[data-famkey]")) {
+      const c = prompt("הקוד המשפחתי לתמונות:"); if (!c) return;
+      localStorage.setItem("berlin.famkey", c.trim()); cloudBad = false; await loadCloud(true);
+      toast(cloudBad ? "הקוד לא נכון 🙈" : "הקוד נשמר ✓"); return mount();
+    }
+    const c = e.target.closest("[data-phc]"); if (c) return show(null, c.dataset.phc);
     const t = e.target.closest("[data-phk]"); if (t) return show(t.dataset.phk);
     if (e.target.closest("[data-phclose]") || e.target.id === "phview") return close();
     const d = e.target.closest("[data-phdel]");
     if (d) {
       if (!d.classList.contains("sure")) { d.classList.add("sure"); d.textContent = "🗑️ בטוח?"; return; }
-      await del(d.dataset.phdel); close(); mount();
+      const k = d.dataset.phdel;
+      if (k.startsWith("c:")) {
+        const r = await post({ action: "photodel", key: famKey(), id: k.slice(2), by: localStorage.getItem("berlin.user") || "" }).catch(() => ({}));
+        if (!r.ok) { toast("המחיקה לא הצליחה – אין חיבור?"); return; }
+        cloud = (cloud || []).filter(p => p.id !== k.slice(2));
+      } else await del(k);
+      close(); mount();
     }
   });
 
@@ -87,6 +166,7 @@
   css.textContent = `.phgrid{display:grid;gap:6px;margin-top:10px;grid-template-columns:1fr 1fr}
 .phgrid .phi:first-child{grid-column:1 / -1}
 .phgrid.n1 .phi img{max-height:340px}
+.phi.local{outline:2px dashed #FFD36E99;outline-offset:-2px}
 .phi{padding:0;border:0;border-radius:14px;overflow:hidden;background:#0003;cursor:pointer;box-shadow:0 3px 10px #0005}
 .phi img{display:block;width:100%;height:100%;max-height:300px;aspect-ratio:4/3;object-fit:cover}
 .phgrid .phi:first-child img{aspect-ratio:auto;max-height:340px}
@@ -97,5 +177,5 @@
 .phbar{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;justify-content:center}`;
   document.head.appendChild(css);
 
-  window.PHOTOS = { mount };
+  window.PHOTOS = { mount, uploadLocal };
 })();
