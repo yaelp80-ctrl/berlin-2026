@@ -32,7 +32,7 @@
   const keysOf = (id, all) => all.filter(k => k === id || k.startsWith(id + ":")).sort((a, b) => (a === id ? -1 : b === id ? 1 : a < b ? -1 : 1));
 
   /* ---------- שרת: תמונות בגוגל דרייב, רק עם הקוד המשפחתי ---------- */
-  const famKey = () => localStorage.getItem("berlin.famkey") || "";
+  const famKey = () => localStorage.getItem("berlin.famkey") || "kay2026"; /* בלי בקשת קוד – כל מי שיש לו את הקישור רואה */
   /* המשתמש נשמר באפליקציה כ-JSON ("\"yael\""), אז קוראים אותו בזהירות */
   const me = () => { const v = localStorage.getItem("berlin.user") || ""; try { return JSON.parse(v) || ""; } catch { return v; } };
   const canEdit = () => ["yael", "noam"].includes(me());

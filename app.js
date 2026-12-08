@@ -10,7 +10,8 @@ const LS = {
 const BERLIN = { lat: 52.52, lng: 13.405 };
 
 /* ---------- משתמש ---------- */
-let user = window.DEMO ? "yael" : LS.get("berlin.user", null); // בהדגמה: כל ההרשאות של יעל, בלי שמירה
+/* בלי בחירת משתמש: מי שלא נכנס בעבר כיעל/נועם הוא צופה (המשפחה) */
+let user = window.DEMO ? "yael" : LS.get("berlin.user", null) || "guest";
 const userName = u => u === "noam" ? "נועם" : u === "guest" ? "אורח" : "יעל";
 const isGuest = () => user === "guest";
 const guestToast = () => toast("👀 במצב אורח אפשר רק לצפות (ולשחק במשחק)");
@@ -569,11 +570,11 @@ window.APP = { refresh: () => renderTrip(), todayIdx: () => todayIdx(), days: ()
   sheet, closeSheet, toast: m => toast(m), getItem: id => shared.items[id], setItem, getDoc, setDoc, isGuest, guestToast };
 /* ---------- מסך פתיחה עם דגל ברלין ---------- */
 (function splash() {
-  const sp = $("#splash"); if (!sp) { if (!user) askUser(); return; }
+  const sp = $("#splash"); if (!sp) return;
   const N = 24, W = 260, H = 156, img = "url(icons/germany-flag.svg)";
   $("#bflag").innerHTML = Array.from({ length: N }, (_, i) =>
     `<i style="background-image:${img};background-size:${W}px ${H}px;background-position:${-i * W / N}px 0;animation-delay:${-i * 0.11}s"></i>`).join("");
-  $("#sp-go").onclick = () => { sp.classList.add("out"); setTimeout(() => sp.remove(), 550); if (!user) askUser(); };
+  $("#sp-go").onclick = () => { sp.classList.add("out"); setTimeout(() => sp.remove(), 550); };
 })();
 renderAll(); setSky(); draw(); net();
 setInterval(() => { if ($("#v-trip").classList.contains("on") && !$("#sheet").classList.contains("on")) renderTrip(); }, 60000);
