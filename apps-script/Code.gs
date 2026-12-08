@@ -162,9 +162,16 @@ function photoRow_(sh, id) {
 function savePhoto_(b) {
   if (!okKey_(b.key)) return { ok: false, error: 'code' };
   const data = String(b.data || ''); if (!data) return { ok: false, error: 'empty' };
+  /* בלי כפילויות: אותה תמונה לאותו מקום (גם אם ההעלאה נשלחה פעמיים) – מחזירים את הקיימת */
+  const hash = Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, data));
+  const sh = photoSheet_(), last = sh.getLastRow();
+  if (last > 1) {
+    const rows = sh.getRange(2, 1, last - 1, 5).getValues();
+    for (const r of rows) if (!r[4] && String(r[1]) === String(b.item || '') && String(r[3]).split('|')[1] === hash) return { ok: true, id: String(r[0]), dup: true };
+  }
   const parts = toChunks_(data);
   const id = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-  photoSheet_().appendRow([id, b.item || '', Number(b.at) || Date.now(), b.by || '', '', parts.length].concat(parts));
+  sh.appendRow([id, b.item || '', Number(b.at) || Date.now(), (b.by || '') + '|' + hash, '', parts.length].concat(parts));
   return { ok: true, id: id };
 }
 
