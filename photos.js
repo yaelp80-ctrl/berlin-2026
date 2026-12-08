@@ -28,65 +28,64 @@
     } catch { return file; }
   }
 
-  /* המפתח הוא מזהה המקום. תמונות מהגרסה הקודמת ("מזהה:זמן") – לוקחים את הראשונה */
-  async function findKey(id, all) {
-    if (all.includes(id)) return id;
-    return all.filter(k => k.startsWith(id + ":")).sort()[0] || null;
-  }
+  /* כמה תמונות לכל מקום: מפתח "מזהה" (הראשונה מהגרסה הקודמת) או "מזהה:זמן" */
+  const keysOf = (id, all) => all.filter(k => k === id || k.startsWith(id + ":")).sort((a, b) => (a === id ? -1 : b === id ? 1 : a < b ? -1 : 1));
 
   const urls = [];
   async function mount() {
-    const slots = [...document.querySelectorAll(".ph1[data-ph1]")]; if (!slots.length) return;
+    const boxes = [...document.querySelectorAll(".phs[data-ph1]")]; if (!boxes.length) return;
     urls.splice(0).forEach(u => URL.revokeObjectURL(u));
     const all = (await keys()).map(String);
-    for (const el of slots) {
-      const k = await findKey(el.dataset.ph1, all);
-      const b = k && await get(k);
-      if (b) { const u = URL.createObjectURL(b); urls.push(u); el.innerHTML = `<img src="${u}" alt="">`; el.classList.add("has"); el.dataset.k = k; }
-      else { el.classList.remove("has"); delete el.dataset.k; el.textContent = "📷 להוסיף תמונה"; }
+    for (const box of boxes) {
+      const id = box.dataset.ph1, ks = keysOf(id, all), tiles = [];
+      for (const k of ks) { const b = await get(k); if (!b) continue; const u = URL.createObjectURL(b); urls.push(u);
+        tiles.push(`<button class="phi" data-phk="${k}" data-id="${id}"><img src="${u}" alt=""></button>`); }
+      if (!box.isConnected) continue;
+      box.innerHTML = `${tiles.length ? `<div class="phgrid n${Math.min(tiles.length, 3)}">${tiles.join("")}</div>` : ""}
+        <button class="phadd" data-phadd="${id}">📷 ${tiles.length ? "להוסיף עוד תמונות" : "להוסיף תמונות"}</button>`;
     }
   }
 
   function pick(id) {
-    const inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/*";
+    const inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/*"; inp.multiple = true;
     inp.onchange = async () => {
-      const f = inp.files[0]; if (!f) return;
+      const fs = [...inp.files]; if (!fs.length) return;
       try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch {}
-      const all = (await keys()).map(String);
-      for (const k of all) if (k === id || k.startsWith(id + ":")) await del(k);
-      await put(id, await shrink(f)); hide(); toast("התמונה נשמרה 📸"); mount();
+      let n = 0; for (const f of fs) { await put(`${id}:${Date.now()}-${n++}`, await shrink(f)); }
+      toast(n === 1 ? "התמונה נשמרה 📸" : `${n} תמונות נשמרו 📸`); mount();
     };
     inp.click();
   }
 
-  async function show(id, k) {
+  async function show(k) {
     const b = await get(k); if (!b) return;
     const u = URL.createObjectURL(b);
     let v = $("#phview"); if (!v) { v = document.createElement("div"); v.id = "phview"; document.body.appendChild(v); }
-    v.innerHTML = `<img src="${u}" alt=""><div class="phbar"><button class="btn" data-phclose="1">✕ סגירה</button><button class="btn" data-phswap="${id}">🔄 להחליף</button><button class="btn" data-phdel="${id}">🗑️ מחיקה</button></div>`;
+    v.innerHTML = `<img src="${u}" alt=""><div class="phbar"><button class="btn" data-phclose="1">✕ סגירה</button><button class="btn" data-phdel="${k}">🗑️ למחוק את התמונה</button></div>`;
     v.dataset.url = u; v.classList.add("on"); document.body.style.overflow = "hidden";
   }
   function hide() { const v = $("#phview"); if (!v) return; v.classList.remove("on"); document.body.style.overflow = "";
     if (v.dataset.url) URL.revokeObjectURL(v.dataset.url); }
 
   document.addEventListener("click", async e => {
-    const s = e.target.closest(".ph1[data-ph1]");
-    if (s) return s.dataset.k ? show(s.dataset.ph1, s.dataset.k) : pick(s.dataset.ph1);
+    const a = e.target.closest("[data-phadd]"); if (a) return pick(a.dataset.phadd);
+    const t = e.target.closest("[data-phk]"); if (t) return show(t.dataset.phk);
     if (e.target.closest("[data-phclose]") || e.target.id === "phview") return hide();
-    const sw = e.target.closest("[data-phswap]"); if (sw) return pick(sw.dataset.phswap);
     const d = e.target.closest("[data-phdel]");
     if (d) {
       if (!d.classList.contains("sure")) { d.classList.add("sure"); d.textContent = "🗑️ בטוח?"; return; }
-      const id = d.dataset.phdel, all = (await keys()).map(String);
-      for (const k of all) if (k === id || k.startsWith(id + ":")) await del(k);
-      hide(); mount();
+      await del(d.dataset.phdel); hide(); mount();
     }
   });
 
   const css = document.createElement("style");
-  css.textContent = `.ph1{display:block;width:100%;margin-top:10px;padding:10px;border-radius:14px;border:1.5px dashed #fff4;background:transparent;color:inherit;font-size:13px;cursor:pointer;opacity:.7}
-.ph1.has{padding:0;border:0;opacity:1;overflow:hidden;box-shadow:0 4px 14px #0006}
-.ph1 img{display:block;width:100%;max-height:320px;object-fit:cover}
+  css.textContent = `.phgrid{display:grid;gap:6px;margin-top:10px;grid-template-columns:1fr 1fr}
+.phgrid .phi:first-child{grid-column:1 / -1}
+.phgrid.n1 .phi img{max-height:340px}
+.phi{padding:0;border:0;border-radius:14px;overflow:hidden;background:#0003;cursor:pointer;box-shadow:0 3px 10px #0005}
+.phi img{display:block;width:100%;height:100%;max-height:300px;aspect-ratio:4/3;object-fit:cover}
+.phgrid .phi:first-child img{aspect-ratio:auto;max-height:340px}
+.phadd{display:block;width:100%;margin-top:8px;padding:9px;border-radius:14px;border:1.5px dashed #fff4;background:transparent;color:inherit;font-size:13px;cursor:pointer;opacity:.7}
 #phview{position:fixed;inset:0;z-index:60;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;padding:10px}
 #phview.on{display:flex}
 #phview img{max-width:100%;max-height:calc(100% - 90px);object-fit:contain}

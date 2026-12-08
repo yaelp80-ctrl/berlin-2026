@@ -326,8 +326,7 @@ ${isPast(selDay) ? `
     <div class="card">
       <div class="dayhead"><div><div class="muted">${d.name} · ${fmtDate(d.date)}</div><h2>${esc(d.title)}</h2></div>${ART[d.art] || ""}</div>
       ${T.editTexts ? `<div class="tip">✏️ מצב עריכה: לוחצים על כותרת או על הסבר ומשנים. נשמר אוטומטית.</div>` : ""}
-      <h3 style="margin:12px 0 4px">✓ מה עשינו</h3>
-      <div class="pastlist">${items.filter(it => shared.items[it.id]?.s === "done").map(it => `<div class="pastit"><div class="pastt"><span class="ic">${it.icon || ""}</span><span ${T.editTexts ? `contenteditable="true" data-edit="tt" data-id="${it.id}"` : ""}>${esc(shared.items[it.id]?.tt ?? it.title)}</span></div>${(shared.items[it.id]?.tr ?? T.recap?.[it.id]) || T.editTexts ? `<div class="pastd" ${T.editTexts ? `contenteditable="true" data-edit="tr" data-id="${it.id}"` : ""}>${esc(shared.items[it.id]?.tr ?? T.recap?.[it.id] ?? "")}</div>` : ""}<button class="ph1" data-ph1="${it.id}">📷 להוסיף תמונה</button></div>`).join("") || `<div class="empty">לא סומן כלום ביום הזה</div>`}</div>
+      <div class="pastlist">${items.filter(it => shared.items[it.id]?.s === "done").map(it => `<div class="pastit"><div class="pastt"><span class="ic">${it.icon || ""}</span><span ${T.editTexts ? `contenteditable="true" data-edit="tt" data-id="${it.id}"` : ""}>${esc(shared.items[it.id]?.tt ?? it.title)}</span></div>${(shared.items[it.id]?.tr ?? T.recap?.[it.id]) || T.editTexts ? `<div class="pastd" ${T.editTexts ? `contenteditable="true" data-edit="tr" data-id="${it.id}"` : ""}>${esc(shared.items[it.id]?.tr ?? T.recap?.[it.id] ?? "")}</div>` : ""}<div class="phs" data-ph1="${it.id}"></div></div>`).join("") || `<div class="empty">לא סומן כלום ביום הזה</div>`}</div>
     </div>
 ` : `
     <div class="card">
