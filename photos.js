@@ -33,7 +33,9 @@
 
   /* ---------- שרת: תמונות בגוגל דרייב, רק עם הקוד המשפחתי ---------- */
   const famKey = () => localStorage.getItem("berlin.famkey") || "";
-  const canEdit = () => ["yael", "noam"].includes(localStorage.getItem("berlin.user") || "");
+  /* המשתמש נשמר באפליקציה כ-JSON ("\"yael\""), אז קוראים אותו בזהירות */
+  const me = () => { const v = localStorage.getItem("berlin.user") || ""; try { return JSON.parse(v) || ""; } catch { return v; } };
+  const canEdit = () => ["yael", "noam"].includes(me());
   /* תמונה מהשרת: נטענת פעם אחת ונשמרת בטלפון (Cache), כדי לא להוריד שוב */
   const cloudUrls = {};
   async function cloudUrl(id) {
@@ -76,7 +78,7 @@
       try {
         const b = await get(k); if (!b) { await del(k); continue; }
         const item = k.split(":")[0];
-        const r = await post({ action: "photo", key: famKey(), item, at: atOf(k) || Date.now(), name: `${item}-${n + 1}`, by: localStorage.getItem("berlin.user") || "", data: await b64(b) });
+        const r = await post({ action: "photo", key: famKey(), item, at: atOf(k) || Date.now(), name: `${item}-${n + 1}`, by: me(), data: await b64(b) });
         if (r.ok) { await del(k); n++; } else { fail++; if (r.error === "code") break; }
       } catch { fail++; }
     }
@@ -154,7 +156,7 @@
       if (!d.classList.contains("sure")) { d.classList.add("sure"); d.textContent = "🗑️ בטוח?"; return; }
       const k = d.dataset.phdel;
       if (k.startsWith("c:")) {
-        const r = await post({ action: "photodel", key: famKey(), id: k.slice(2), by: localStorage.getItem("berlin.user") || "" }).catch(() => ({}));
+        const r = await post({ action: "photodel", key: famKey(), id: k.slice(2), by: me() }).catch(() => ({}));
         if (!r.ok) { toast("המחיקה לא הצליחה – אין חיבור?"); return; }
         cloud = (cloud || []).filter(p => p.id !== k.slice(2));
       } else await del(k);
