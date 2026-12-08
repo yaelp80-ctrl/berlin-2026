@@ -2,12 +2,11 @@
  * ברלין 2026 – שרת הסנכרון
  * מדביקים בגיליון Google:  הרחבות ← Apps Script, ואז פורסים כ"אפליקציית אינטרנט".
  * הגיליון שומר את כל הסימונים המשותפים (ראינו / X / הזזה בין ימים).
- * תמונות: נשמרות בגוגל דרייב בתיקייה Claude/ברלין 2026 – תמונות, ונראות רק עם הקוד המשפחתי.
+ * תמונות: נשמרות בגיליון photos באותו קובץ, ונראות רק עם הקוד המשפחתי.
  */
 
 /** הקוד המשפחתי לתמונות. בגיטהאב (ציבורי) הוא לא כתוב – רק בעותק שבעורך של Apps Script */
 const FAMILY_CODE = 'CHANGE_ME';
-const PHOTO_FOLDER = 'ברלין 2026 – תמונות';
 
 const SHEET = 'sync';
 
@@ -50,6 +49,7 @@ function doGet(e) {
   const p = (e && e.parameter) || {};
   if (p.action === 'flight') return json_(flight_(p.code));
   if (p.action === 'photos') return json_(listPhotos_(p.key));
+  if (p.action === 'img') return json_(getPhoto_(p.key, p.id));
   return json_({ ok: true, data: readAll_(), now: Date.now() });
 }
 
@@ -129,55 +129,57 @@ function flight_(code) {
   }
 }
 
-/* ---------- תמונות ---------- */
+/* ---------- תמונות ----------
+   נשמרות בגיליון נפרד "photos" באותו קובץ (בלי הרשאות נוספות): שורה לתמונה, והתמונה עצמה
+   (JPEG ב-base64) מחולקת לכמה תאים של עד 45,000 תווים. רואים רק עם הקוד המשפחתי. */
+const PHOTOS = 'photos', CHUNK = 45000;
 function okKey_(k) { return String(k || '').trim().toLowerCase() === FAMILY_CODE.toLowerCase(); }
 
-/** התיקייה Claude/ברלין 2026 – תמונות בדרייב (נוצרת בפעם הראשונה) */
-function photoFolder_() {
-  const props = PropertiesService.getScriptProperties();
-  const id = props.getProperty('PHOTO_FOLDER_ID');
-  if (id) { try { return DriveApp.getFolderById(id); } catch (e) {} }
-  const roots = DriveApp.getRootFolder().getFoldersByName('Claude');
-  const claude = roots.hasNext() ? roots.next() : DriveApp.getRootFolder().createFolder('Claude');
-  const subs = claude.getFoldersByName(PHOTO_FOLDER);
-  const f = subs.hasNext() ? subs.next() : claude.createFolder(PHOTO_FOLDER);
-  props.setProperty('PHOTO_FOLDER_ID', f.getId());
-  return f;
+function photoSheet_() {
+  const ss = spreadsheet_();
+  let sh = ss.getSheetByName(PHOTOS);
+  if (!sh) { sh = ss.insertSheet(PHOTOS); sh.appendRow(['id', 'item', 'at', 'by', 'deleted', 'chunks']); sh.setFrozenRows(1); }
+  return sh;
+}
+function photoRow_(sh, id) {
+  const hit = sh.getRange('A:A').createTextFinder(id).matchEntireCell(true).findNext();
+  return hit ? hit.getRow() : 0;
 }
 
-/** {key, item, at, name, data(base64 jpeg)} → נשמר בדרייב + שורה בגיליון */
+/** {key, item, at, by, data(base64 jpeg)} */
 function savePhoto_(b) {
   if (!okKey_(b.key)) return { ok: false, error: 'code' };
-  const blob = Utilities.newBlob(Utilities.base64Decode(b.data), 'image/jpeg', (b.name || ('photo-' + Date.now())) + '.jpg');
-  const file = photoFolder_().createFile(blob);
-  file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
-  file.setDescription(b.item || '');
-  sheet_().appendRow(['photo:' + file.getId(), JSON.stringify({ item: b.item, at: b.at || Date.now() }), Date.now(), b.by || '', new Date()]);
-  return { ok: true, id: file.getId() };
+  const data = String(b.data || ''); if (!data) return { ok: false, error: 'empty' };
+  const parts = []; for (let i = 0; i < data.length; i += CHUNK) parts.push(data.slice(i, i + CHUNK));
+  const id = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  photoSheet_().appendRow([id, b.item || '', Number(b.at) || Date.now(), b.by || '', '', parts.length].concat(parts));
+  return { ok: true, id: id };
 }
 
 function delPhoto_(b) {
   if (!okKey_(b.key)) return { ok: false, error: 'code' };
-  const sh = sheet_(), values = sh.getDataRange().getValues();
-  for (let i = 1; i < values.length; i++) {
-    if (values[i][0] === 'photo:' + b.id) {
-      sh.getRange(i + 1, 2, 1, 3).setValues([['null', Date.now(), b.by || '']]);
-      try { DriveApp.getFileById(b.id).setTrashed(true); } catch (e) {}
-      return { ok: true };
-    }
-  }
-  return { ok: false, error: 'not found' };
+  const sh = photoSheet_(), row = photoRow_(sh, b.id);
+  if (!row) return { ok: false, error: 'not found' };
+  const n = Number(sh.getRange(row, 6).getValue()) || 0;
+  sh.getRange(row, 5).setValue(new Date());
+  if (n) sh.getRange(row, 7, 1, n).clearContent();
+  return { ok: true };
 }
 
 function listPhotos_(key) {
   if (!okKey_(key)) return { ok: false, error: 'code' };
-  const rows = sheet_().getDataRange().getValues().slice(1);
-  const photos = [];
-  rows.forEach(r => {
-    if (String(r[0]).indexOf('photo:') !== 0) return;
-    const v = JSON.parse(r[1] || 'null'); if (!v) return;
-    photos.push({ id: String(r[0]).slice(6), item: v.item, at: v.at });
-  });
+  const sh = photoSheet_(), last = sh.getLastRow();
+  const rows = last > 1 ? sh.getRange(2, 1, last - 1, 5).getValues() : [];
+  const photos = rows.filter(r => r[0] && !r[4]).map(r => ({ id: String(r[0]), item: String(r[1]), at: Number(r[2]) || 0 }));
   photos.sort((a, b) => a.at - b.at);
   return { ok: true, photos: photos };
+}
+
+function getPhoto_(key, id) {
+  if (!okKey_(key)) return { ok: false, error: 'code' };
+  const sh = photoSheet_(), row = photoRow_(sh, String(id || ''));
+  if (!row) return { ok: false, error: 'not found' };
+  const n = Number(sh.getRange(row, 6).getValue()) || 0;
+  if (!n) return { ok: false, error: 'deleted' };
+  return { ok: true, data: sh.getRange(row, 7, 1, n).getValues()[0].join('') };
 }
