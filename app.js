@@ -333,7 +333,6 @@ ${isPast(selDay) ? `
       ${T.editTexts ? `<div class="tip">✏️ מצב עריכה: לוחצים על כותרת או על הסבר ומשנים. נשמר אוטומטית.</div>` : ""}
       <div id="phbar"></div>
       <div class="pastlist">${items.filter(it => shared.items[it.id]?.s === "done").map(it => `<div class="pastit"><div class="pastt"><span class="ic">${it.icon || ""}</span><span ${T.editTexts ? `contenteditable="true" data-edit="tt" data-id="${it.id}"` : ""}>${esc(shared.items[it.id]?.tt ?? it.title)}</span></div>${(shared.items[it.id]?.tr ?? T.recap?.[it.id]) || T.editTexts ? `<div class="pastd" ${T.editTexts ? `contenteditable="true" data-edit="tr" data-id="${it.id}"` : ""}>${esc(shared.items[it.id]?.tr ?? T.recap?.[it.id] ?? "")}</div>` : ""}<div class="phs" data-ph1="${it.id}"></div></div>`).join("") || `<div class="empty">לא סומן כלום ביום הזה</div>`}</div>
-      <div class="pastmore"><div class="pastt"><span class="ic">📸</span>עוד תמונות מהיום</div><div class="phs" data-ph1="${selDay}"></div></div>
     </div>
 ` : `
     <div class="card">
