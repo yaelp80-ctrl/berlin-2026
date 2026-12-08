@@ -45,7 +45,7 @@ async function sync() {
     const sent = { ...pending }, changes = {};
     Object.keys(sent).forEach(id => {
       if (id.startsWith("doc:")) { const d = shared.docs[id.slice(4)]; if (d) changes[id] = { v: d.v, t: d.t }; return; }
-      const st = shared.items[id]; if (st) { const v = { s: st.s ?? null }; if (st.day !== undefined) v.day = st.day; changes["item:" + id] = { v, t: st.t }; } });
+      const st = shared.items[id]; if (st) { const v = { s: st.s ?? null }; if (st.day !== undefined) v.day = st.day; if (st.tt != null) v.tt = st.tt; if (st.tr != null) v.tr = st.tr; changes["item:" + id] = { v, t: st.t }; } });
     const r = Object.keys(changes).length && !window.DEMO
       ? await fetch(window.SYNC_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ by: user, changes }) })
       : await fetch(window.SYNC_URL + "?action=state");
@@ -57,7 +57,7 @@ async function sync() {
       if (!k.startsWith("item:")) return;
       const id = k.slice(5), local = shared.items[id];
       if (!local || row.t > local.t) {
-        shared.items[id] = { s: row.v?.s ?? null, t: row.t }; if (row.v?.day !== undefined) shared.items[id].day = row.v.day;
+        shared.items[id] = { s: row.v?.s ?? null, t: row.t }; if (row.v?.day !== undefined) shared.items[id].day = row.v.day; if (row.v?.tt != null) shared.items[id].tt = row.v.tt; if (row.v?.tr != null) shared.items[id].tr = row.v.tr;
         changed = true;
       }
     });
@@ -531,5 +531,12 @@ renderAll(); setSky(); draw(); net();
 setInterval(() => { if ($("#v-trip").classList.contains("on") && !$("#sheet").classList.contains("on")) renderTrip(); }, 60000);
 setInterval(() => { if (document.visibilityState === "visible") sync(); }, 30000);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") sync(); });
+/* חד-פעמי: טקסטים שנערכו לפני שהסנכרון ידע לשלוח אותם – שולחים שוב */
+if (!localStorage.getItem("berlin.textsync1")) {
+  let n = 0;
+  Object.entries(shared.items).forEach(([id, st]) => { if (st && (st.tt != null || st.tr != null)) { st.t = Date.now(); pending[id] = st.t; n++; } });
+  if (n) { saveShared(); LS.set("berlin.pending", pending); syncSoon(); }
+  localStorage.setItem("berlin.textsync1", "1");
+}
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
 })();
