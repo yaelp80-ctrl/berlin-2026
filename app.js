@@ -509,25 +509,46 @@ function renderAll() {
 
 const getDoc = k => shared.docs[k]?.v;
 const setDoc = (k, v) => { if (isGuest()) return; shared.docs[k] = { v, t: Date.now() }; saveShared(); pending["doc:" + k] = shared.docs[k].t; LS.set("berlin.pending", pending); syncSoon(); };
-/* ---------- החלקה ימינה/שמאלה במסך הטיול מעבירה יום ----------
-   בעברית היום הבא נמצא משמאל, אז אצבע שזזה ימינה = היום הבא */
+/* ---------- החלקה ימינה/שמאלה על כרטיס היום מעבירה יום ----------
+   הכרטיס זז עם האצבע. בעברית היום הבא נמצא משמאל, אז אצבע שזזה ימינה = היום הבא */
 (() => {
-  let sx = 0, sy = 0, ok = false;
+  let sx = 0, sy = 0, dx = 0, mode = null, card = null;
   const trip = $("#v-trip");
+  const dayCard = () => $("#v-trip .days")?.nextElementSibling;
   trip.addEventListener("touchstart", e => {
-    const t = e.touches[0]; sx = t.clientX; sy = t.clientY;
-    ok = e.touches.length === 1 && !e.target.closest(".days, .phgrid, [data-edit], input, textarea")
-      && !$("#sheet.on") && !$("#phview.on");
+    card = null; mode = null; dx = 0;
+    if (e.touches.length !== 1 || $("#sheet.on") || $("#phview.on")) return;
+    const c = dayCard(); if (!c || !c.contains(e.target) || e.target.closest("[data-edit], input, textarea")) return;
+    card = c; sx = e.touches[0].clientX; sy = e.touches[0].clientY;
   }, { passive: true });
-  trip.addEventListener("touchend", e => {
-    if (!ok) return; ok = false;
-    const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
-    if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.8) return;
+  trip.addEventListener("touchmove", e => {
+    if (!card) return;
+    const t = e.touches[0], mx = t.clientX - sx, my = t.clientY - sy;
+    if (!mode) { if (Math.abs(mx) < 10 && Math.abs(my) < 10) return; mode = Math.abs(mx) > Math.abs(my) ? "x" : "y"; }
+    if (mode !== "x") return;
+    dx = mx;
+    const edge = (dx > 0 && selDay >= T.days.length - 1) || (dx < 0 && selDay <= 0);
+    card.style.transition = "none";
+    card.style.transform = `translateX(${edge ? dx * 0.25 : dx}px)`;
+    card.style.opacity = String(1 - Math.min(Math.abs(dx) / 600, 0.35));
+  }, { passive: true });
+  const end = () => {
+    if (!card || mode !== "x") { card = null; return; }
+    const c = card; card = null;
     const to = selDay + (dx > 0 ? 1 : -1);
-    if (to < 0 || to >= T.days.length) return;
-    selDay = to; renderTrip();
-    const bar = $(".days"); if (bar && bar.getBoundingClientRect().top < 0) bar.scrollIntoView({ block: "start" });
-  }, { passive: true });
+    if (Math.abs(dx) < 60 || to < 0 || to >= T.days.length) {
+      c.style.transition = "transform .2s ease, opacity .2s ease"; c.style.transform = ""; c.style.opacity = ""; return;
+    }
+    c.style.transition = "transform .15s ease-in, opacity .15s ease-in";
+    c.style.transform = `translateX(${dx > 0 ? 110 : -110}%)`; c.style.opacity = "0";
+    setTimeout(() => {
+      selDay = to; renderTrip();
+      const bar = $("#v-trip .days"), top = bar && bar.getBoundingClientRect().top;
+      if (bar && top < 0) scrollBy({ top: top - 64 });
+    }, 150);
+  };
+  trip.addEventListener("touchend", end, { passive: true });
+  trip.addEventListener("touchcancel", end, { passive: true });
 })();
 
 /* ---------- עריכת טקסטים בימים שעברו (כש-T.editTexts פעיל) ---------- */
