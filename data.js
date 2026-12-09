@@ -67,7 +67,6 @@ window.TRIP = {
     "m-raw": "שוק בסגנון ימי הביניים. ירינו בחץ וקשת, התחממנו ליד האש, והצטלמנו."
   },
   // מצב עריכת טקסטים בימים שעברו – פתוח זמנית לבקשת יעל
-  editDays: true,
   // סדר ידני של מקומות ביום (לפי אינדקס יום) – מה שלא ברשימה בא אחרי
   dayOrder: {
     1: ["d1-super", "d2-aquarium", "d2-anime", "d1-gate", "x-blockhouse", "d2-garden", "d2-train", "d2-galeria", "d1-alex"],
@@ -79,7 +78,7 @@ window.TRIP = {
   closedThrough: 5,
   days: [
     {
-      date: "2026-12-02", name: "יום רביעי", title: "נוחתים בברלין!", art: "plane", transport: "ABC",
+      date: "2026-12-02", name: "יום רביעי", title: "טסים לברלין!", art: "plane", transport: "ABC",
       transportNote: "Berlin WelcomeCard ABC ל-6 ימים – קונים היום",
       items: [
         { id: "d1-flight", title: "טיסת הלוך בצהריים", time: "12:05", hard: true, icon: "✈️",
@@ -90,7 +89,7 @@ window.TRIP = {
       ]
     },
     {
-      date: "2026-12-03", name: "יום חמישי", title: "חיות ואורות", art: "penguin", transport: "AB",
+      date: "2026-12-03", name: "יום חמישי", title: "אקווריום, אנימה ופסטיבל האורות", art: "penguin", transport: "AB",
       tips: ["מומלץ לבוקר שמשי"],
       items: [
         { id: "d1-super", title: "סופרמארקט HIT Supermarkt", icon: "🛒", slot: "בוקר",
@@ -113,7 +112,7 @@ window.TRIP = {
       ]
     },
     {
-      date: "2026-12-04", name: "יום שישי", title: "אנימה, אורות ו-MacLaren's", art: "spray", transport: "AB",
+      date: "2026-12-04", name: "יום שישי", title: "החלקה על הקרח, MacLaren's וצילומים מדליקים", art: "spray", transport: "AB",
       items: [
         { id: "x-onstore", title: "On Store", time: "11:00", icon: "👟",
           notes: ["נפתח ב-11:00", "Neue Schönhauser Str. 19 (ליד Hackescher Markt)", "בנעלי לייפסטייל – חצי מידה פחות מהרגיל", "משם ל-East Side Gallery כ-20 דק' (S-Bahn מ-Hackescher Markt ל-Warschauer Straße)"],
@@ -141,7 +140,7 @@ window.TRIP = {
       ]
     },
     {
-      date: "2026-12-05", name: "שבת", title: "זיכרון וציורי המאסטרים", art: "palace", transport: "AB",
+      date: "2026-12-05", name: "שבת", title: "זיכרון, אמנות וגלגל ענק", art: "palace", transport: "AB",
       tips: ["⚠️ חנוכה: אירוע גדול בשער ברנדנבורג ב-20:00 (ושיירת רכבים מהאולימפיאשטדיון מ-19:00) – לא להתקרב לאזור השער ו-Unter den Linden בערב", "מומלץ ליום שמש"],
       items: [
         { id: "x-xmastrain", title: "לנסות להשיג כרטיסים לרכבת חג המולד ההיסטורית", time: "10:30", icon: "🚂",
@@ -169,7 +168,7 @@ window.TRIP = {
       ]
     },
     {
-      date: "2026-12-06", name: "יום ראשון", title: "דינוזאורים ומופע", art: "dino", transport: "AB",
+      date: "2026-12-06", name: "יום ראשון", title: "מוזיאון הטבע ומופע קברט", art: "dino", transport: "AB",
       tips: ["🕘 הלו״ז: 11:10 יוצאים מהמלון · 11:40–13:10 מוזיאון הטבע · 13:30–14:40 צהריים ב-Cowei · 15:00 מגיעים לפאלאסט (מלתחה) · 15:30 ההצגה · ~18:00 סיום", "🛍️ ראשון פתוח לקניות! היום (6.12) החנויות, הקניונים והסופרים בברלין פתוחים – רובם 13:00–18:00 (חנויות קטנות – לבדוק)", "המוזיאון והמופע 15 דק' הליכה זה מזה"],
       items: [
         { id: "d5-museum", title: "מוזיאון הטבע Museum für Naturkunde", time: "11:40", hard: true, icon: "🦕",
