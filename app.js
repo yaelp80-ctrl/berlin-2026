@@ -112,6 +112,9 @@ function placeOf(it) {
 /* יום סגור = יום שעבר, או יום שסגרנו ידנית (T.closedThrough) */
 /* עריכת כותרות והסברים – רק כשפתוח בנתונים, ורק ליעל/נועם (לא למשפחה) */
 function editTexts() { return !!T.editTexts && !isGuest(); }
+function editDays() { return !!T.editDays && !isGuest(); }
+function dayTitle(i) { return shared.items["dayt-" + i]?.tt ?? T.days[i].title; }
+function dayH2(i) { return `<h2 ${editDays() ? `contenteditable="true" data-edit="tt" data-id="dayt-${i}"` : ""}>${esc(dayTitle(i))}</h2>`; }
 function isPast(i) { return i < todayIdx() || i <= (T.closedThrough ?? -1); }
 function todayIdx() {
   const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date()).map(x => [x.type, x.value]));
@@ -308,7 +311,7 @@ function heroHTML() {
   if (now < start) {
     const ms = start - now, d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
     count = `<div class="muted">עד ההמראה</div><div class="count"><div><b>${d}</b><span>ימים</span></div><div><b>${h}</b><span>שעות</span></div><div><b>${m}</b><span>דקות</span></div></div>`;
-  } else if (di >= 0) count = `<h2>יום ${di + 1} מתוך ${T.days.length} 🎄</h2><div class="muted">${T.days[di].title}</div>`;
+  } else if (di >= 0) count = `<h2>יום ${di + 1} מתוך ${T.days.length} 🎄</h2><div class="muted">${esc(dayTitle(di))}</div>`;
   else count = `<h2>חזרנו הביתה 💛</h2><div class="muted">מקווים שהיה מדהים</div>`;
   const c = wx?.current, [e, txt] = WMO(c?.weather_code);
   const sunDate = di >= 0 ? T.days[di].date : new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Berlin" });
@@ -331,14 +334,14 @@ function renderTrip() {
     <div class="days">${T.days.map((x, i) => `<button class="dchip ${i === selDay ? "sel" : ""} ${i === di ? "today" : ""}" data-day="${i}"><small>${x.name.replace("יום ", "")}</small><b>${fmtDate(x.date)}</b></button>`).join("")}</div>
 ${isPast(selDay) ? `
     <div class="card">
-      <div class="dayhead"><div><div class="muted">${d.name} · ${fmtDate(d.date)}</div><h2>${esc(d.title)}</h2></div>${ART[d.art] || ""}</div>
-      ${editTexts() ? `<div class="tip">✏️ מצב עריכה: לוחצים על כותרת או על הסבר ומשנים. נשמר אוטומטית.</div>` : ""}
+      <div class="dayhead"><div><div class="muted">${d.name} · ${fmtDate(d.date)}</div>${dayH2(T.days.indexOf(d))}</div>${ART[d.art] || ""}</div>
+      ${editTexts() || editDays() ? `<div class="tip">✏️ מצב עריכה: לוחצים על ${editDays() ? "כותרת היום" : "כותרת או על הסבר"} ומשנים. נשמר אוטומטית.</div>` : ""}
       <div id="phbar"></div>
       <div class="pastlist">${items.filter(it => shared.items[it.id]?.s === "done").map(it => `<div class="pastit"><div class="pastt"><span class="ic">${it.icon || ""}</span><span ${editTexts() ? `contenteditable="true" data-edit="tt" data-id="${it.id}"` : ""}>${esc(shared.items[it.id]?.tt ?? it.title)}</span></div>${(shared.items[it.id]?.tr ?? T.recap?.[it.id]) || editTexts() ? `<div class="pastd" ${editTexts() ? `contenteditable="true" data-edit="tr" data-id="${it.id}"` : ""}>${esc(shared.items[it.id]?.tr ?? T.recap?.[it.id] ?? "")}</div>` : ""}${it.video ? `<div class="vid"><video src="${it.video}" ${it.poster ? `poster="${it.poster}"` : ""} controls playsinline preload="none"></video></div>` : ""}<div class="phs" data-ph1="${it.id}"></div></div>`).join("") || `<div class="empty">לא סומן כלום ביום הזה</div>`}</div>
     </div>
 ` : `
     <div class="card">
-      <div class="dayhead"><div><div class="muted">${d.name} · ${fmtDate(d.date)}</div><h2>${esc(d.title)}</h2>
+      <div class="dayhead"><div><div class="muted">${d.name} · ${fmtDate(d.date)}</div>${dayH2(T.days.indexOf(d))}
         <div class="tags"><span class="tag tr">🚇 ${esc(d.transport === "RE2" ? "רכבת RE2" : d.transport)}</span>
         <span class="tag wx">${sm ? `${sm.emoji} ${sm.temp} · ${sm.text}` : "🌤️ עוד אין תחזית"}</span>
         <span class="tag">🌇 ${sun.set}</span></div></div>${ART[d.art] || ""}</div>
@@ -563,7 +566,7 @@ const setDoc = (k, v) => { if (isGuest()) return; shared.docs[k] = { v, t: Date.
 document.addEventListener("focusout", e => {
   const el = e.target.closest?.("[data-edit]"); if (!el) return;
   const id = el.dataset.id, f = el.dataset.edit, val = el.innerText.replace(/\s+/g, " ").trim();
-  const it = byId[id], orig = f === "tt" ? it.title : (T.recap?.[id] ?? "");
+  const dm = id.match(/^dayt-(\d+)$/), it = byId[id], orig = dm ? T.days[+dm[1]].title : f === "tt" ? it.title : (T.recap?.[id] ?? "");
   const cur = shared.items[id]?.[f] ?? orig;
   if (val === cur) return;
   setItem(id, { [f]: val === orig ? undefined : val }); toast("נשמר ✓");

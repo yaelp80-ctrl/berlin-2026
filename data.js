@@ -29,8 +29,8 @@ window.TRIP = {
   },
   // הסבר קצר לכל מקום שעשינו – מוצג בימים שעברו מעל התמונה
   recap: {
-    "d1-flight": "טסנו מתל אביב לברלין – תחילת הטיול",
-    "d1-hotel": "הגענו למלון Dorint ליד הקו'דאם – הבית שלנו לשבוע",
+    "d1-flight": "טסנו מתל אביב לברלין – תחילת הטיול פגשנו את דורית וליבת שיצאו גם לטיול באיטליה.",
+    "d1-hotel": "אחלה מלון, הבית שלנו לשבוע. עשינו המון אמבטיות חמות.",
     "d1-super": "קניות בסופר לימים הראשונים. סגרנו יפה את הפינה של ארוחות בוקר וערב במלון.",
     "d2-market": "שוק חג המולד הראשון שלנו, ממש ליד המלון",
     "d3-pride": "שוק חג המולד הלהט\"בי בשונברג – צבעוני ושמח",
@@ -67,7 +67,7 @@ window.TRIP = {
     "m-raw": "שוק בסגנון ימי הביניים. ירינו בחץ וקשת, התחממנו ליד האש, והצטלמנו."
   },
   // מצב עריכת טקסטים בימים שעברו – פתוח זמנית לבקשת יעל
-  editTexts: true,
+  editDays: true,
   // סדר ידני של מקומות ביום (לפי אינדקס יום) – מה שלא ברשימה בא אחרי
   dayOrder: {
     1: ["d1-super", "d2-aquarium", "d2-anime", "d1-gate", "x-blockhouse", "d2-garden", "d2-train", "d2-galeria", "d1-alex"],
@@ -82,9 +82,9 @@ window.TRIP = {
       date: "2026-12-02", name: "יום רביעי", title: "נוחתים בברלין!", art: "plane", transport: "ABC",
       transportNote: "Berlin WelcomeCard ABC ל-6 ימים – קונים היום",
       items: [
-        { id: "d1-flight", title: "טיסה הלוך 12:10", time: "12:05", hard: true, icon: "✈️",
+        { id: "d1-flight", title: "טיסת הלוך בצהריים", time: "12:05", hard: true, icon: "✈️",
           notes: ["ישראייר, טרמינל 3", "🛄 דלפקים 201–208", "🚪 עלייה למטוס 11:15", "נחיתה 15:30", "♿ תעודת הנכה של נועם (פטור מתור) – להציג במסלול המהיר, בבידוק ובדלפק", "🧳 אחרי צ'ק־אין באתר: תג למזוודה בקיוסק של ישראייר ומסירה בדלפק המהיר (G West)"], flight: "out", ticket: "flightOut" },
-        { id: "d1-hotel", title: "צ'ק-אין במלון Dorint", icon: "🏨", maps: "Dorint Kurfürstendamm Berlin Augsburger Str. 41" },
+        { id: "d1-hotel", title: "צ'ק-אין במלון Dorint בקודאם", icon: "🏨", maps: "Dorint Kurfürstendamm Berlin Augsburger Str. 41" },
         { id: "d1-alex", title: "שוק חג המולד באלכסנדרפלאץ", icon: "🎄", slot: "אחה\"צ",
           notes: ["25 דק' מהמלון", "🎅 סנטה עף במזחלת בשמיים כל יום ב-16:30, 18:30 ו-20:30 – מעל השוק הצמוד של העירייה האדומה (5 דק' הליכה)"], maps: "Weihnachtsmarkt Alexanderplatz Berlin" }
       ]
@@ -154,7 +154,7 @@ window.TRIP = {
         { id: "x-upper", title: "צהריים: Upper Grill & Bar", icon: "🥩", slot: "צהריים",
           notes: ["מהגמלדגלרי: הליכה לפוטסדאמר פלאץ ואז S1/S2/S25 עד Oranienburger Straße (3 תחנות), ועוד כ-7 דק' הליכה", "מה מזמינים: הצלעות (המפורסמות), אנטריקוט, ומרק צ'דר", "פתוח מ-12:00 · משם ל-Illuseum כ-10 דק' הליכה"],
           maps: "Upper Grill & Bar Oranienburger Str. 4 Berlin" },
-        { id: "x-schwarzenberg", title: "חצר הגרפיטי Haus Schwarzenberg + Hackesche Höfe", icon: "🎨",
+        { id: "x-schwarzenberg", title: "חצר הגרפיטי Haus Schwarzenberg", icon: "🎨",
           notes: ["מעבר מקושת מכוסה אמנות רחוב, וחצר מלאה גרפיטי, סטנסילים ופסלי מתכת – חינם", "Rosenthaler Str. 39 – אותה חצר של ה-Monsterkabinett", "ממש ליד: Hackesche Höfe – חצרות יפות עם חנויות קטנות"],
           maps: "Haus Schwarzenberg Rosenthaler Str. 39 Berlin" },
         { id: "x-illuseum", title: "Illuseum – מוזיאון האשליות", icon: "🌀",
@@ -189,7 +189,7 @@ window.TRIP = {
         { id: "d6-graffiti", video: "media/noam-graffiti.mp4", poster: "media/noam-graffiti.jpg", title: "סדנת גרפיטי פרטית", time: "10:00", hard: true, icon: "🖌️",
           notes: ["⚠️ נקודת מפגש חדשה (שיפוצים): מגרש הכדורסל ב-Caroline-Michaelis-Straße 15", "ברכבת: U6 עד Schwartzkopffstraße. אם הולכים לפי כתובת – Schwartzkopffstraße 11, ומשם לפי הניווט", "להשאיר זמן לדרך כדי להגיע בזמן", "המדריך: דוד – לכתוב לו בוואטסאפ או להתקשר כשמגיעים (+49 152 0800 7769)", "שאלות מראש: Sylvain ‏(+49 177 6277221)"],
           mapsUrl: "https://maps.google.com/?q=Basketball+Court,+Caroline-Michaelis-Stra%C3%9Fe+15,+10115+Berlin", whatsapp: "4915208007769", waName: "דוד", call: "+4915208007769", ticket: "graffiti" },
-        { id: "d6-sushi", title: "צהריים: סטייקים ב-Block House", icon: "🥩", slot: "אחרי הסדנה",
+        { id: "d6-sushi", title: "ארוחת צהריים ב-Block House", icon: "🥩", slot: "אחרי הסדנה",
           maps: "Block House Berlin" },
         { id: "x-computer", title: "מוזיאון משחקי המחשב", icon: "🕹️", slot: "אחרי האוכל",
           notes: ["Karl-Marx-Allee 93a · פתוח היום עד 20:00", "תחנה: U5 Weberwiese", "⚠️ מ-18:00 שיבושים ב-U5 בגלל הדלקת החנוכה בשער ברנדנבורג"],
