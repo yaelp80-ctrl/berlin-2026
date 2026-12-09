@@ -110,6 +110,8 @@ function placeOf(it) {
   return day;
 }
 /* יום סגור = יום שעבר, או יום שסגרנו ידנית (T.closedThrough) */
+/* עריכת כותרות והסברים – רק כשפתוח בנתונים, ורק ליעל/נועם (לא למשפחה) */
+function editTexts() { return !!T.editTexts && !isGuest(); }
 function isPast(i) { return i < todayIdx() || i <= (T.closedThrough ?? -1); }
 function todayIdx() {
   const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date()).map(x => [x.type, x.value]));
@@ -330,9 +332,9 @@ function renderTrip() {
 ${isPast(selDay) ? `
     <div class="card">
       <div class="dayhead"><div><div class="muted">${d.name} · ${fmtDate(d.date)}</div><h2>${esc(d.title)}</h2></div>${ART[d.art] || ""}</div>
-      ${T.editTexts ? `<div class="tip">✏️ מצב עריכה: לוחצים על כותרת או על הסבר ומשנים. נשמר אוטומטית.</div>` : ""}
+      ${editTexts() ? `<div class="tip">✏️ מצב עריכה: לוחצים על כותרת או על הסבר ומשנים. נשמר אוטומטית.</div>` : ""}
       <div id="phbar"></div>
-      <div class="pastlist">${items.filter(it => shared.items[it.id]?.s === "done").map(it => `<div class="pastit"><div class="pastt"><span class="ic">${it.icon || ""}</span><span ${T.editTexts ? `contenteditable="true" data-edit="tt" data-id="${it.id}"` : ""}>${esc(shared.items[it.id]?.tt ?? it.title)}</span></div>${(shared.items[it.id]?.tr ?? T.recap?.[it.id]) || T.editTexts ? `<div class="pastd" ${T.editTexts ? `contenteditable="true" data-edit="tr" data-id="${it.id}"` : ""}>${esc(shared.items[it.id]?.tr ?? T.recap?.[it.id] ?? "")}</div>` : ""}${it.video ? `<div class="vid"><video src="${it.video}" ${it.poster ? `poster="${it.poster}"` : ""} controls playsinline preload="none"></video></div>` : ""}<div class="phs" data-ph1="${it.id}"></div></div>`).join("") || `<div class="empty">לא סומן כלום ביום הזה</div>`}</div>
+      <div class="pastlist">${items.filter(it => shared.items[it.id]?.s === "done").map(it => `<div class="pastit"><div class="pastt"><span class="ic">${it.icon || ""}</span><span ${editTexts() ? `contenteditable="true" data-edit="tt" data-id="${it.id}"` : ""}>${esc(shared.items[it.id]?.tt ?? it.title)}</span></div>${(shared.items[it.id]?.tr ?? T.recap?.[it.id]) || editTexts() ? `<div class="pastd" ${editTexts() ? `contenteditable="true" data-edit="tr" data-id="${it.id}"` : ""}>${esc(shared.items[it.id]?.tr ?? T.recap?.[it.id] ?? "")}</div>` : ""}${it.video ? `<div class="vid"><video src="${it.video}" ${it.poster ? `poster="${it.poster}"` : ""} controls playsinline preload="none"></video></div>` : ""}<div class="phs" data-ph1="${it.id}"></div></div>`).join("") || `<div class="empty">לא סומן כלום ביום הזה</div>`}</div>
     </div>
 ` : `
     <div class="card">
@@ -557,7 +559,7 @@ const setDoc = (k, v) => { if (isGuest()) return; shared.docs[k] = { v, t: Date.
   trip.addEventListener("touchcancel", end, { passive: true });
 })();
 
-/* ---------- עריכת טקסטים בימים שעברו (כש-T.editTexts פעיל) ---------- */
+/* ---------- עריכת טקסטים בימים שעברו (כש-editTexts() פעיל) ---------- */
 document.addEventListener("focusout", e => {
   const el = e.target.closest?.("[data-edit]"); if (!el) return;
   const id = el.dataset.id, f = el.dataset.edit, val = el.innerText.replace(/\s+/g, " ").trim();
