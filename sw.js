@@ -1,5 +1,5 @@
 // עובד גם בלי קליטה: שומר את האפליקציה בטלפון
-const VERSION = "berlin-v139";
+const VERSION = "berlin-v140";
 const SHELL = [
   "./", "./index.html", "./app.js", "./data.js", "./config.js", "./tickets.js", "./photos.js", "./xmas.js", "./xmas-data.js", "./facts.js", "./game.js", "./tools.js", "./places.js", "./places-art.js", "./fireplace.js", "./art.js", "./manifest.json", "./manifest-demo.json",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/favicon.png", "./icons/germany-flag.svg", "./icons/dog-cream.png", "./icons/dog-gold.png", "./icons/header.png"
@@ -30,6 +30,8 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET") return;
+  // סרטונים: ישר מהרשת (בלי שמירה ב-cache – גדול מדי ובקשות Range)
+  if (url.pathname.includes("/media/") && url.pathname.endsWith(".mp4")) return;
   // מזג אוויר וטיסות: תמיד מהרשת (האפליקציה שומרת את התשובה האחרונה בעצמה)
   if (url.hostname.includes("open-meteo") || url.hostname.includes("frankfurter") || url.hostname.includes("script.google") || url.hostname.includes("translate.google")) return;
   // זיהוי מספרים (קבצים גדולים שלא משתנים): מהטלפון אם כבר נשמרו
