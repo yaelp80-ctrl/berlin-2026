@@ -184,7 +184,7 @@ window.TRIP = {
       date: "2026-12-07", name: "יום שני", title: "מרססים גרפיטי!", art: "wall", transport: "AB",
       tips: ["⚠️ חנוכה: הדלקה מרכזית בשער ברנדנבורג ב-18:00 עם הקנצלר – אבטחה כבדה, סגירות ושיבושים בתחבורה סביב Pariser Platz ו-Unter den Linden (גם בקו U5). להתרחק מהאזור אחה\"צ וערב", "רוב המוזיאונים סגורים היום"],
       items: [
-        { id: "d6-graffiti", title: "סדנת גרפיטי פרטית", time: "10:00", hard: true, icon: "🖌️",
+        { id: "d6-graffiti", video: "1ipX4ctRPIAiLTimOn2cnWV_RhnJYcnXx", title: "סדנת גרפיטי פרטית", time: "10:00", hard: true, icon: "🖌️",
           notes: ["⚠️ נקודת מפגש חדשה (שיפוצים): מגרש הכדורסל ב-Caroline-Michaelis-Straße 15", "ברכבת: U6 עד Schwartzkopffstraße. אם הולכים לפי כתובת – Schwartzkopffstraße 11, ומשם לפי הניווט", "להשאיר זמן לדרך כדי להגיע בזמן", "המדריך: דוד – לכתוב לו בוואטסאפ או להתקשר כשמגיעים (+49 152 0800 7769)", "שאלות מראש: Sylvain ‏(+49 177 6277221)"],
           mapsUrl: "https://maps.google.com/?q=Basketball+Court,+Caroline-Michaelis-Stra%C3%9Fe+15,+10115+Berlin", whatsapp: "4915208007769", waName: "דוד", call: "+4915208007769", ticket: "graffiti" },
         { id: "d6-sushi", title: "צהריים: סטייקים ב-Block House", icon: "🥩", slot: "אחרי הסדנה",
