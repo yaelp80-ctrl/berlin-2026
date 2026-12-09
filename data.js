@@ -75,7 +75,7 @@ window.TRIP = {
     5: ["d6-graffiti", "d6-sushi", "x-computer", "d6-market", "x-ice-horstdohm"]
   },
   // ימים שסגרנו ידנית לעריכה (עד האינדקס הזה כולל) – 5 = שני 7.12
-  closedThrough: 5,
+  closedThrough: 7,
   days: [
     {
       date: "2026-12-02", name: "יום רביעי", title: "טסים לברלין!", art: "plane", transport: "ABC",
