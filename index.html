@@ -359,6 +359,8 @@ nav button{font-size:11px}
 .in-next{animation:inNext .22s ease-out}
 .in-prev{animation:inPrev .22s ease-out}
 @media (prefers-reduced-motion:reduce){.in-next,.in-prev{animation:none}}
+#flightbox{display:none}
+main{padding-bottom:24px}
 </style>
 </head>
 <body>
@@ -369,7 +371,6 @@ nav button{font-size:11px}
   <img src="icons/header.png" alt="">
   <h1>ברלין 2026</h1>
   <span class="netdot" id="net" title="מסונכרן"><i class="dot"></i></span>
-  <button class="chip" id="wallet" aria-label="הכרטיסים שלי">🎟️</button>
   <button class="chip" id="me" style="display:none"></button>
 </header>
 
@@ -382,14 +383,6 @@ nav button{font-size:11px}
   <section class="view" id="v-game"></section>
 </main>
 
-<nav>
-  <button data-v="trip" class="on"><span>🗺️</span>טיול</button>
-  <button data-v="suitcase"><span>🧳</span>מזוודה</button>
-  <button data-v="backpack"><span>🎒</span>תיק גב</button>
-  <button data-v="xmas"><span>🎄</span>חג המולד</button>
-  <button data-v="tools"><span>💡</span>שימושי</button>
-  <button data-v="game"><span>🐍</span>אמת או בלוף</button>
-</nav>
 
 <div id="viewer"></div>
 <div class="veil" id="veil"></div>
